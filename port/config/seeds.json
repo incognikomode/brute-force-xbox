@@ -1,0 +1,2042 @@
+[
+ {
+  "start": "0x0037EE7C",
+  "observed": true,
+  "note": "XPP descriptor callback observed at indirect call 0x0037F1CA; the target begins with a function prologue."
+ },
+ {
+  "start": "0x002F04DC",
+  "observed": true,
+  "note": "Floating-point dispatch table target observed after tutorial loading; it pops both inputs before returning zero."
+ },
+ {
+  "start": "0x002F04E3",
+  "observed": false,
+  "note": "Adjacent floating-point dispatch target reached by direct jumps; it pops both inputs before returning one."
+ },
+ {
+  "start": "0x0001D8F0",
+  "observed": true,
+  "note": "Virtual-call thunk whose address is stored at 0x00015EAC. Players' logs show the first campaign mission calling it when reinforcements arrive. It follows a call that does not return and int3/nop padding, so discovery took it as the end of 0x0001D8D0."
+ },
+ {
+  "start": "0x0002E490",
+  "observed": false,
+  "note": "Method in the table at 0x003A4820. It begins with a function prologue in a gap that discovery left unclaimed; no run has been seen calling it."
+ },
+ {
+  "start": "0x000198B8",
+  "observed": false,
+  "note": "pointer at 0x000192A3"
+ },
+ {
+  "start": "0x000198C4",
+  "observed": false,
+  "note": "pointer at 0x0002BF4C"
+ },
+ {
+  "start": "0x000198D8",
+  "observed": false,
+  "note": "pointer at 0x00133A04"
+ },
+ {
+  "start": "0x0001BA00",
+  "observed": false,
+  "note": "pointer at 0x0009349E"
+ },
+ {
+  "start": "0x00021080",
+  "observed": false,
+  "note": "pointer at 0x0006FBEC"
+ },
+ {
+  "start": "0x00021084",
+  "observed": false,
+  "note": "pointer at 0x0011C303"
+ },
+ {
+  "start": "0x00021088",
+  "observed": false,
+  "note": "pointer at 0x000563A3"
+ },
+ {
+  "start": "0x00021090",
+  "observed": false,
+  "note": "pointer at 0x0006FB4E"
+ },
+ {
+  "start": "0x00021098",
+  "observed": false,
+  "note": "pointer at 0x00111143"
+ },
+ {
+  "start": "0x000210B0",
+  "observed": false,
+  "note": "pointer at 0x0022BC2A"
+ },
+ {
+  "start": "0x000210B8",
+  "observed": false,
+  "note": "pointer at 0x0022E7DE"
+ },
+ {
+  "start": "0x00024AA4",
+  "observed": false,
+  "note": "pointer at 0x000249BB"
+ },
+ {
+  "start": "0x00024AAC",
+  "observed": false,
+  "note": "pointer at 0x000249B4"
+ },
+ {
+  "start": "0x000272B8",
+  "observed": false,
+  "note": "pointer at 0x00027024"
+ },
+ {
+  "start": "0x000272CC",
+  "observed": false,
+  "note": "pointer at 0x0002701D"
+ },
+ {
+  "start": "0x00028558",
+  "observed": false,
+  "note": "pointer at 0x00239BC4"
+ },
+ {
+  "start": "0x00028578",
+  "observed": false,
+  "note": "pointer at 0x00028102"
+ },
+ {
+  "start": "0x0002E318",
+  "observed": false,
+  "note": "pointer at 0x0002E2F9"
+ },
+ {
+  "start": "0x0002E320",
+  "observed": false,
+  "note": "pointer at 0x0002E2F2"
+ },
+ {
+  "start": "0x0002E41C",
+  "observed": false,
+  "note": "pointer at 0x0002E38F"
+ },
+ {
+  "start": "0x0002E424",
+  "observed": false,
+  "note": "pointer at 0x0018000E"
+ },
+ {
+  "start": "0x0003158C",
+  "observed": false,
+  "note": "pointer at 0x00031417"
+ },
+ {
+  "start": "0x000315A8",
+  "observed": false,
+  "note": "pointer at 0x00031410"
+ },
+ {
+  "start": "0x000315F4",
+  "observed": false,
+  "note": "pointer at 0x00031468"
+ },
+ {
+  "start": "0x000315FC",
+  "observed": false,
+  "note": "pointer at 0x00031461"
+ },
+ {
+  "start": "0x000337D8",
+  "observed": false,
+  "note": "pointer at 0x00033796"
+ },
+ {
+  "start": "0x0003EC45",
+  "observed": false,
+  "note": "pointer at 0x0003EDB8"
+ },
+ {
+  "start": "0x0003EC80",
+  "observed": false,
+  "note": "pointer at 0x0013E9DF"
+ },
+ {
+  "start": "0x0003EC8C",
+  "observed": false,
+  "note": "pointer at 0x0038B22C"
+ },
+ {
+  "start": "0x0003EC8D",
+  "observed": false,
+  "note": "pointer at 0x0001680D"
+ },
+ {
+  "start": "0x0003ECA0",
+  "observed": false,
+  "note": "pointer at 0x0001E843"
+ },
+ {
+  "start": "0x0003EDE8",
+  "observed": false,
+  "note": "pointer at 0x00053BAE"
+ },
+ {
+  "start": "0x0003EDEC",
+  "observed": false,
+  "note": "pointer at 0x0003DDD1"
+ },
+ {
+  "start": "0x00047850",
+  "observed": false,
+  "note": "pointer at 0x0004774B"
+ },
+ {
+  "start": "0x00052D20",
+  "observed": false,
+  "note": "pointer at 0x00052CAD"
+ },
+ {
+  "start": "0x00052D2C",
+  "observed": false,
+  "note": "pointer at 0x00052CA6"
+ },
+ {
+  "start": "0x00054EAC",
+  "observed": false,
+  "note": "pointer at 0x00054E5C"
+ },
+ {
+  "start": "0x00055524",
+  "observed": false,
+  "note": "pointer at 0x0005549E"
+ },
+ {
+  "start": "0x00055530",
+  "observed": false,
+  "note": "pointer at 0x00055497"
+ },
+ {
+  "start": "0x00058501",
+  "observed": false,
+  "note": "pointer at 0x003AF30C"
+ },
+ {
+  "start": "0x00058730",
+  "observed": false,
+  "note": "pointer at 0x00058702"
+ },
+ {
+  "start": "0x00063578",
+  "observed": false,
+  "note": "pointer at 0x00063508"
+ },
+ {
+  "start": "0x000730F8",
+  "observed": false,
+  "note": "pointer at 0x00276F1C"
+ },
+ {
+  "start": "0x00073310",
+  "observed": false,
+  "note": "pointer at 0x0007313A"
+ },
+ {
+  "start": "0x00078DC4",
+  "observed": false,
+  "note": "pointer at 0x00078D89"
+ },
+ {
+  "start": "0x00078E34",
+  "observed": false,
+  "note": "pointer at 0x00078DF9"
+ },
+ {
+  "start": "0x00085310",
+  "observed": false,
+  "note": "pointer at 0x00085231"
+ },
+ {
+  "start": "0x0008BBF8",
+  "observed": false,
+  "note": "pointer at 0x0010AACF"
+ },
+ {
+  "start": "0x0008BD28",
+  "observed": false,
+  "note": "pointer at 0x0008BCBB"
+ },
+ {
+  "start": "0x0008BD30",
+  "observed": false,
+  "note": "pointer at 0x00088FDB"
+ },
+ {
+  "start": "0x0008BDAC",
+  "observed": false,
+  "note": "pointer at 0x0008BD59"
+ },
+ {
+  "start": "0x0008E214",
+  "observed": false,
+  "note": "pointer at 0x0008E0F8"
+ },
+ {
+  "start": "0x0008EA44",
+  "observed": false,
+  "note": "pointer at 0x0008E96D"
+ },
+ {
+  "start": "0x0008EA60",
+  "observed": false,
+  "note": "pointer at 0x001B57DC"
+ },
+ {
+  "start": "0x000908BC",
+  "observed": false,
+  "note": "pointer at 0x00090818"
+ },
+ {
+  "start": "0x000908D0",
+  "observed": false,
+  "note": "pointer at 0x00090873"
+ },
+ {
+  "start": "0x000A61AC",
+  "observed": false,
+  "note": "pointer at 0x000A5518"
+ },
+ {
+  "start": "0x000AA5D4",
+  "observed": false,
+  "note": "pointer at 0x000AA42C"
+ },
+ {
+  "start": "0x000AA5E8",
+  "observed": false,
+  "note": "pointer at 0x000AA425"
+ },
+ {
+  "start": "0x000B5E54",
+  "observed": false,
+  "note": "pointer at 0x000B5B04"
+ },
+ {
+  "start": "0x000BA808",
+  "observed": false,
+  "note": "pointer at 0x000BA7BF"
+ },
+ {
+  "start": "0x000BBE31",
+  "observed": false,
+  "note": "pointer at 0x00237658"
+ },
+ {
+  "start": "0x000BBE34",
+  "observed": false,
+  "note": "pointer at 0x000BBD7F"
+ },
+ {
+  "start": "0x000C0000",
+  "observed": false,
+  "note": "pointer at 0x000219DE"
+ },
+ {
+  "start": "0x000C0004",
+  "observed": false,
+  "note": "pointer at 0x000BFFBB"
+ },
+ {
+  "start": "0x000C0005",
+  "observed": false,
+  "note": "pointer at 0x0032FCB6"
+ },
+ {
+  "start": "0x000C0020",
+  "observed": false,
+  "note": "pointer at 0x004A965E"
+ },
+ {
+  "start": "0x000C40E0",
+  "observed": false,
+  "note": "pointer at 0x000C3FFE"
+ },
+ {
+  "start": "0x000C40E8",
+  "observed": false,
+  "note": "pointer at 0x000D056B"
+ },
+ {
+  "start": "0x000C4CB9",
+  "observed": false,
+  "note": "pointer at 0x000F9D33"
+ },
+ {
+  "start": "0x000C4CBC",
+  "observed": false,
+  "note": "pointer at 0x000C4C08"
+ },
+ {
+  "start": "0x000D9758",
+  "observed": false,
+  "note": "pointer at 0x000D961F"
+ },
+ {
+  "start": "0x000DBBF0",
+  "observed": false,
+  "note": "pointer at 0x000DB651"
+ },
+ {
+  "start": "0x000DDCF0",
+  "observed": false,
+  "note": "pointer at 0x000DDBF9"
+ },
+ {
+  "start": "0x000DDD00",
+  "observed": false,
+  "note": "pointer at 0x000DDBF2"
+ },
+ {
+  "start": "0x000DEB9C",
+  "observed": false,
+  "note": "pointer at 0x000DEAD3"
+ },
+ {
+  "start": "0x000DFB24",
+  "observed": false,
+  "note": "pointer at 0x000DF893"
+ },
+ {
+  "start": "0x000DFB34",
+  "observed": false,
+  "note": "pointer at 0x000DF88C"
+ },
+ {
+  "start": "0x000E81B0",
+  "observed": false,
+  "note": "pointer at 0x000E7D57"
+ },
+ {
+  "start": "0x000FECA0",
+  "observed": false,
+  "note": "pointer at 0x000FEB90"
+ },
+ {
+  "start": "0x00121AAC",
+  "observed": false,
+  "note": "pointer at 0x001219A0"
+ },
+ {
+  "start": "0x00121BA0",
+  "observed": false,
+  "note": "pointer at 0x00121AD6"
+ },
+ {
+  "start": "0x0012B12A",
+  "observed": false,
+  "note": "pointer at 0x003A7C58"
+ },
+ {
+  "start": "0x00130488",
+  "observed": false,
+  "note": "pointer at 0x00337664"
+ },
+ {
+  "start": "0x00131490",
+  "observed": false,
+  "note": "pointer at 0x00130D94"
+ },
+ {
+  "start": "0x001374A0",
+  "observed": false,
+  "note": "pointer at 0x001373F1"
+ },
+ {
+  "start": "0x00158F58",
+  "observed": false,
+  "note": "pointer at 0x00158D81"
+ },
+ {
+  "start": "0x00158F60",
+  "observed": false,
+  "note": "pointer at 0x00158D7A"
+ },
+ {
+  "start": "0x0015FFF4",
+  "observed": false,
+  "note": "pointer at 0x0018A025"
+ },
+ {
+  "start": "0x001694B0",
+  "observed": false,
+  "note": "pointer at 0x001693DF"
+ },
+ {
+  "start": "0x001694B8",
+  "observed": false,
+  "note": "pointer at 0x001693D8"
+ },
+ {
+  "start": "0x001694D4",
+  "observed": false,
+  "note": "pointer at 0x00169430"
+ },
+ {
+  "start": "0x001694DC",
+  "observed": false,
+  "note": "pointer at 0x00169429"
+ },
+ {
+  "start": "0x00169D04",
+  "observed": false,
+  "note": "pointer at 0x00169B74"
+ },
+ {
+  "start": "0x0016ACDC",
+  "observed": false,
+  "note": "pointer at 0x0016A849"
+ },
+ {
+  "start": "0x0016ACE8",
+  "observed": false,
+  "note": "pointer at 0x00239B8F"
+ },
+ {
+  "start": "0x0016ACF4",
+  "observed": false,
+  "note": "pointer at 0x0016A969"
+ },
+ {
+  "start": "0x001723E4",
+  "observed": false,
+  "note": "pointer at 0x00171D1E"
+ },
+ {
+  "start": "0x001725A0",
+  "observed": false,
+  "note": "pointer at 0x00172511"
+ },
+ {
+  "start": "0x001725B4",
+  "observed": false,
+  "note": "pointer at 0x0017250A"
+ },
+ {
+  "start": "0x0017529C",
+  "observed": false,
+  "note": "pointer at 0x001750D5"
+ },
+ {
+  "start": "0x001752B0",
+  "observed": false,
+  "note": "pointer at 0x001750CE"
+ },
+ {
+  "start": "0x00175FAC",
+  "observed": false,
+  "note": "pointer at 0x00175476"
+ },
+ {
+  "start": "0x001780C4",
+  "observed": false,
+  "note": "pointer at 0x0017809B"
+ },
+ {
+  "start": "0x00180940",
+  "observed": false,
+  "note": "pointer at 0x0018090C"
+ },
+ {
+  "start": "0x0018158C",
+  "observed": false,
+  "note": "pointer at 0x0018156C"
+ },
+ {
+  "start": "0x001828E0",
+  "observed": false,
+  "note": "pointer at 0x001827FC"
+ },
+ {
+  "start": "0x001828E8",
+  "observed": false,
+  "note": "pointer at 0x001606A3"
+ },
+ {
+  "start": "0x00182980",
+  "observed": false,
+  "note": "pointer at 0x00182938"
+ },
+ {
+  "start": "0x001AB850",
+  "observed": false,
+  "note": "pointer at 0x001F4F7A"
+ },
+ {
+  "start": "0x001DB8A1",
+  "observed": false,
+  "note": "pointer at 0x003B3E38"
+ },
+ {
+  "start": "0x001DFD0E",
+  "observed": false,
+  "note": "pointer at 0x003B024C"
+ },
+ {
+  "start": "0x001E1FD0",
+  "observed": false,
+  "note": "pointer at 0x001E1F4D"
+ },
+ {
+  "start": "0x001E21DC",
+  "observed": false,
+  "note": "pointer at 0x001E2179"
+ },
+ {
+  "start": "0x001EDCAC",
+  "observed": false,
+  "note": "pointer at 0x001EDC3A"
+ },
+ {
+  "start": "0x001F11B8",
+  "observed": false,
+  "note": "pointer at 0x001F10F1"
+ },
+ {
+  "start": "0x001F4228",
+  "observed": false,
+  "note": "pointer at 0x001F40D0"
+ },
+ {
+  "start": "0x001F84F8",
+  "observed": false,
+  "note": "pointer at 0x001F8445"
+ },
+ {
+  "start": "0x001FF494",
+  "observed": false,
+  "note": "pointer at 0x001FF156"
+ },
+ {
+  "start": "0x001FF7E8",
+  "observed": false,
+  "note": "pointer at 0x001FF67A"
+ },
+ {
+  "start": "0x00205A28",
+  "observed": false,
+  "note": "pointer at 0x0020593D"
+ },
+ {
+  "start": "0x00205A48",
+  "observed": false,
+  "note": "pointer at 0x00205936"
+ },
+ {
+  "start": "0x0021AB4C",
+  "observed": false,
+  "note": "pointer at 0x0021A91C"
+ },
+ {
+  "start": "0x0022F288",
+  "observed": false,
+  "note": "pointer at 0x0022F1E5"
+ },
+ {
+  "start": "0x00242320",
+  "observed": false,
+  "note": "pointer at 0x0032AD24"
+ },
+ {
+  "start": "0x0024C151",
+  "observed": false,
+  "note": "pointer at 0x003B36A0"
+ },
+ {
+  "start": "0x0024C511",
+  "observed": false,
+  "note": "pointer at 0x003B48CC"
+ },
+ {
+  "start": "0x0024DD1C",
+  "observed": false,
+  "note": "pointer at 0x0024DC97"
+ },
+ {
+  "start": "0x0024E574",
+  "observed": false,
+  "note": "pointer at 0x0024E3E7"
+ },
+ {
+  "start": "0x0024EBEC",
+  "observed": false,
+  "note": "pointer at 0x0024EB88"
+ },
+ {
+  "start": "0x0024EBFC",
+  "observed": false,
+  "note": "pointer at 0x0024EB81"
+ },
+ {
+  "start": "0x00252C20",
+  "observed": false,
+  "note": "pointer at 0x002528B4"
+ },
+ {
+  "start": "0x0026DA1C",
+  "observed": false,
+  "note": "pointer at 0x0026D5B6"
+ },
+ {
+  "start": "0x00282EAC",
+  "observed": false,
+  "note": "pointer at 0x00282B5D"
+ },
+ {
+  "start": "0x00284E64",
+  "observed": false,
+  "note": "pointer at 0x00284C1F"
+ },
+ {
+  "start": "0x00285680",
+  "observed": false,
+  "note": "pointer at 0x00285447"
+ },
+ {
+  "start": "0x0028937C",
+  "observed": false,
+  "note": "pointer at 0x00289163"
+ },
+ {
+  "start": "0x00289E8C",
+  "observed": false,
+  "note": "pointer at 0x00289E47"
+ },
+ {
+  "start": "0x0028B828",
+  "observed": false,
+  "note": "pointer at 0x0028B509"
+ },
+ {
+  "start": "0x0028B840",
+  "observed": false,
+  "note": "pointer at 0x0028B559"
+ },
+ {
+  "start": "0x00293B24",
+  "observed": false,
+  "note": "pointer at 0x00293173"
+ },
+ {
+  "start": "0x002942C8",
+  "observed": false,
+  "note": "pointer at 0x00294288"
+ },
+ {
+  "start": "0x002942DC",
+  "observed": false,
+  "note": "pointer at 0x00294281"
+ },
+ {
+  "start": "0x002960AC",
+  "observed": false,
+  "note": "pointer at 0x00295EE9"
+ },
+ {
+  "start": "0x00296BC8",
+  "observed": false,
+  "note": "pointer at 0x00296133"
+ },
+ {
+  "start": "0x00296C6C",
+  "observed": false,
+  "note": "pointer at 0x00296569"
+ },
+ {
+  "start": "0x0029A894",
+  "observed": false,
+  "note": "pointer at 0x0029A5DA"
+ },
+ {
+  "start": "0x0029B2A4",
+  "observed": false,
+  "note": "pointer at 0x0029B0F9"
+ },
+ {
+  "start": "0x0029B2C4",
+  "observed": false,
+  "note": "pointer at 0x0029B0F2"
+ },
+ {
+  "start": "0x0029B65C",
+  "observed": false,
+  "note": "pointer at 0x0029B58C"
+ },
+ {
+  "start": "0x0029B670",
+  "observed": false,
+  "note": "pointer at 0x0029B585"
+ },
+ {
+  "start": "0x0029B92C",
+  "observed": false,
+  "note": "pointer at 0x0029B90E"
+ },
+ {
+  "start": "0x0029B934",
+  "observed": false,
+  "note": "pointer at 0x0029B907"
+ },
+ {
+  "start": "0x0029B950",
+  "observed": false,
+  "note": "pointer at 0x00091234"
+ },
+ {
+  "start": "0x0029B9C0",
+  "observed": false,
+  "note": "pointer at 0x002C9584"
+ },
+ {
+  "start": "0x0029C190",
+  "observed": false,
+  "note": "pointer at 0x0029C0A8"
+ },
+ {
+  "start": "0x0029C1A0",
+  "observed": false,
+  "note": "pointer at 0x0029C0A1"
+ },
+ {
+  "start": "0x0029CA20",
+  "observed": false,
+  "note": "pointer at 0x0029C97D"
+ },
+ {
+  "start": "0x002A6CF0",
+  "observed": false,
+  "note": "pointer at 0x002A6B8F"
+ },
+ {
+  "start": "0x002B236C",
+  "observed": false,
+  "note": "pointer at 0x002B2084"
+ },
+ {
+  "start": "0x002C2274",
+  "observed": false,
+  "note": "pointer at 0x002C21A8"
+ },
+ {
+  "start": "0x002D3090",
+  "observed": false,
+  "note": "pointer at 0x002D2BCB"
+ },
+ {
+  "start": "0x002D5FCC",
+  "observed": false,
+  "note": "pointer at 0x002D5E6E"
+ },
+ {
+  "start": "0x002D5FDC",
+  "observed": false,
+  "note": "pointer at 0x002D5E82"
+ },
+ {
+  "start": "0x002DFDC0",
+  "observed": false,
+  "note": "pointer at 0x002DFD1F"
+ },
+ {
+  "start": "0x002E76E8",
+  "observed": false,
+  "note": "pointer at 0x002E76D4"
+ },
+ {
+  "start": "0x002E76F8",
+  "observed": false,
+  "note": "pointer at 0x002E76CD"
+ },
+ {
+  "start": "0x002E7CD0",
+  "observed": false,
+  "note": "pointer at 0x002E7BAC"
+ },
+ {
+  "start": "0x002EA6C3",
+  "observed": false,
+  "note": "pointer at 0x003B6880"
+ },
+ {
+  "start": "0x002ECDD5",
+  "observed": false,
+  "note": "pointer at 0x003B5B04"
+ },
+ {
+  "start": "0x002EDB30",
+  "observed": false,
+  "note": "pointer at 0x002ED404"
+ },
+ {
+  "start": "0x002F75CC",
+  "observed": false,
+  "note": "pointer at 0x00387918"
+ },
+ {
+  "start": "0x002F77C6",
+  "observed": false,
+  "note": "pointer at 0x00387928"
+ },
+ {
+  "start": "0x002FEABC",
+  "observed": false,
+  "note": "pointer at 0x0038C690"
+ },
+ {
+  "start": "0x002FF2F4",
+  "observed": false,
+  "note": "pointer at 0x003B688C"
+ },
+ {
+  "start": "0x002FFFE2",
+  "observed": false,
+  "note": "pointer at 0x003510D4"
+ },
+ {
+  "start": "0x00300000",
+  "observed": false,
+  "note": "pointer at 0x00342DF7"
+ },
+ {
+  "start": "0x00300010",
+  "observed": false,
+  "note": "pointer at 0x0032ECEE"
+ },
+ {
+  "start": "0x00300020",
+  "observed": false,
+  "note": "pointer at 0x004A9E1E"
+ },
+ {
+  "start": "0x00300040",
+  "observed": false,
+  "note": "pointer at 0x0023902C"
+ },
+ {
+  "start": "0x003000F9",
+  "observed": false,
+  "note": "pointer at 0x00342234"
+ },
+ {
+  "start": "0x00300200",
+  "observed": false,
+  "note": "pointer at 0x004AD1A4"
+ },
+ {
+  "start": "0x00300400",
+  "observed": false,
+  "note": "pointer at 0x004AD214"
+ },
+ {
+  "start": "0x00300425",
+  "observed": false,
+  "note": "pointer at 0x0038AF20"
+ },
+ {
+  "start": "0x00300440",
+  "observed": false,
+  "note": "pointer at 0x001E6F93"
+ },
+ {
+  "start": "0x00300600",
+  "observed": false,
+  "note": "pointer at 0x0032F810"
+ },
+ {
+  "start": "0x00301EA8",
+  "observed": false,
+  "note": "pointer at 0x0006A854"
+ },
+ {
+  "start": "0x00302078",
+  "observed": false,
+  "note": "pointer at 0x003CA718"
+ },
+ {
+  "start": "0x0030315F",
+  "observed": false,
+  "note": "pointer at 0x00408AE8"
+ },
+ {
+  "start": "0x00303580",
+  "observed": false,
+  "note": "pointer at 0x0006C08C"
+ },
+ {
+  "start": "0x00303C80",
+  "observed": false,
+  "note": "pointer at 0x0033E5B2"
+ },
+ {
+  "start": "0x00306890",
+  "observed": false,
+  "note": "pointer at 0x0030BD7F"
+ },
+ {
+  "start": "0x0031CCA8",
+  "observed": false,
+  "note": "pointer at 0x00314D70"
+ },
+ {
+  "start": "0x0031D3E8",
+  "observed": false,
+  "note": "pointer at 0x000DB5A8"
+ },
+ {
+  "start": "0x0031E1E8",
+  "observed": false,
+  "note": "pointer at 0x001C981A"
+ },
+ {
+  "start": "0x0031E4E8",
+  "observed": false,
+  "note": "pointer at 0x00245D77"
+ },
+ {
+  "start": "0x00320020",
+  "observed": false,
+  "note": "pointer at 0x004ABC3A"
+ },
+ {
+  "start": "0x00320028",
+  "observed": false,
+  "note": "pointer at 0x0040CCB8"
+ },
+ {
+  "start": "0x00320030",
+  "observed": false,
+  "note": "pointer at 0x0040CC44"
+ },
+ {
+  "start": "0x00320040",
+  "observed": false,
+  "note": "pointer at 0x0023905A"
+ },
+ {
+  "start": "0x00320100",
+  "observed": false,
+  "note": "pointer at 0x004AD1AC"
+ },
+ {
+  "start": "0x00320440",
+  "observed": false,
+  "note": "pointer at 0x001E710F"
+ },
+ {
+  "start": "0x00320FD0",
+  "observed": false,
+  "note": "pointer at 0x004B0978"
+ },
+ {
+  "start": "0x00322C90",
+  "observed": false,
+  "note": "pointer at 0x00379731"
+ },
+ {
+  "start": "0x00322DE8",
+  "observed": false,
+  "note": "pointer at 0x000C9AEE"
+ },
+ {
+  "start": "0x00324090",
+  "observed": false,
+  "note": "pointer at 0x003790F7"
+ },
+ {
+  "start": "0x00324890",
+  "observed": false,
+  "note": "pointer at 0x00379728"
+ },
+ {
+  "start": "0x003250E8",
+  "observed": false,
+  "note": "pointer at 0x000DDABB"
+ },
+ {
+  "start": "0x003253E8",
+  "observed": false,
+  "note": "pointer at 0x000B85A8"
+ },
+ {
+  "start": "0x00325DE8",
+  "observed": false,
+  "note": "pointer at 0x0002236E"
+ },
+ {
+  "start": "0x00326090",
+  "observed": false,
+  "note": "pointer at 0x00379770"
+ },
+ {
+  "start": "0x003272E8",
+  "observed": false,
+  "note": "pointer at 0x002BBC19"
+ },
+ {
+  "start": "0x00328090",
+  "observed": false,
+  "note": "pointer at 0x0037974C"
+ },
+ {
+  "start": "0x003298E8",
+  "observed": false,
+  "note": "pointer at 0x000C9A83"
+ },
+ {
+  "start": "0x00329EE8",
+  "observed": false,
+  "note": "pointer at 0x0029A2DD"
+ },
+ {
+  "start": "0x00329FE8",
+  "observed": false,
+  "note": "pointer at 0x00243BEC"
+ },
+ {
+  "start": "0x0032B6E8",
+  "observed": false,
+  "note": "pointer at 0x00245CA5"
+ },
+ {
+  "start": "0x0032C000",
+  "observed": false,
+  "note": "pointer at 0x00388F20"
+ },
+ {
+  "start": "0x0032F528",
+  "observed": false,
+  "note": "pointer at 0x00313EFF"
+ },
+ {
+  "start": "0x0032F584",
+  "observed": false,
+  "note": "pointer at 0x0031CBB8"
+ },
+ {
+  "start": "0x0032F58C",
+  "observed": false,
+  "note": "pointer at 0x0031CBB4"
+ },
+ {
+  "start": "0x0032F594",
+  "observed": false,
+  "note": "pointer at 0x0031CBAC"
+ },
+ {
+  "start": "0x0032F59C",
+  "observed": false,
+  "note": "pointer at 0x0032F578"
+ },
+ {
+  "start": "0x0032F5C4",
+  "observed": false,
+  "note": "pointer at 0x0032F580"
+ },
+ {
+  "start": "0x0032F784",
+  "observed": false,
+  "note": "pointer at 0x0031C14B"
+ },
+ {
+  "start": "0x0032F790",
+  "observed": false,
+  "note": "pointer at 0x0031C5DB"
+ },
+ {
+  "start": "0x0032F7A4",
+  "observed": false,
+  "note": "pointer at 0x003119B3"
+ },
+ {
+  "start": "0x003309D5",
+  "observed": false,
+  "note": "pointer at 0x003B68A4"
+ },
+ {
+  "start": "0x00335CE1",
+  "observed": false,
+  "note": "pointer at 0x00337908"
+ },
+ {
+  "start": "0x0033BAC1",
+  "observed": false,
+  "note": "pointer at 0x004B06B0"
+ },
+ {
+  "start": "0x00350FB0",
+  "observed": false,
+  "note": "pointer at 0x00350E26"
+ },
+ {
+  "start": "0x00350FDC",
+  "observed": false,
+  "note": "pointer at 0x00350E1F"
+ },
+ {
+  "start": "0x00350FF3",
+  "observed": false,
+  "note": "pointer at 0x00350F0E"
+ },
+ {
+  "start": "0x00351013",
+  "observed": false,
+  "note": "pointer at 0x00350F07"
+ },
+ {
+  "start": "0x00352440",
+  "observed": false,
+  "note": "pointer at 0x00352E39"
+ },
+ {
+  "start": "0x0035245A",
+  "observed": false,
+  "note": "pointer at 0x00352695"
+ },
+ {
+  "start": "0x003524A5",
+  "observed": false,
+  "note": "pointer at 0x0035269D"
+ },
+ {
+  "start": "0x003524D8",
+  "observed": false,
+  "note": "pointer at 0x003526A1"
+ },
+ {
+  "start": "0x003524F0",
+  "observed": false,
+  "note": "pointer at 0x003526A9"
+ },
+ {
+  "start": "0x00352507",
+  "observed": false,
+  "note": "pointer at 0x003526B1"
+ },
+ {
+  "start": "0x0035251D",
+  "observed": false,
+  "note": "pointer at 0x003526B5"
+ },
+ {
+  "start": "0x00352553",
+  "observed": false,
+  "note": "pointer at 0x003526B9"
+ },
+ {
+  "start": "0x00352567",
+  "observed": false,
+  "note": "pointer at 0x003526AD"
+ },
+ {
+  "start": "0x00352588",
+  "observed": false,
+  "note": "pointer at 0x003526BD"
+ },
+ {
+  "start": "0x003525AF",
+  "observed": false,
+  "note": "pointer at 0x003526C1"
+ },
+ {
+  "start": "0x003525B8",
+  "observed": false,
+  "note": "pointer at 0x003526C5"
+ },
+ {
+  "start": "0x003525DC",
+  "observed": false,
+  "note": "pointer at 0x003526C9"
+ },
+ {
+  "start": "0x00352695",
+  "observed": false,
+  "note": "pointer at 0x00352456"
+ },
+ {
+  "start": "0x00356A30",
+  "observed": false,
+  "note": "pointer at 0x00334084"
+ },
+ {
+  "start": "0x00356A90",
+  "observed": false,
+  "note": "pointer at 0x0034CCBD"
+ },
+ {
+  "start": "0x00358C84",
+  "observed": false,
+  "note": "pointer at 0x003589AF"
+ },
+ {
+  "start": "0x00361A20",
+  "observed": false,
+  "note": "pointer at 0x003615C2"
+ },
+ {
+  "start": "0x00364028",
+  "observed": false,
+  "note": "pointer at 0x00363CC9"
+ },
+ {
+  "start": "0x003643A0",
+  "observed": false,
+  "note": "pointer at 0x004C088C"
+ },
+ {
+  "start": "0x003643F0",
+  "observed": false,
+  "note": "pointer at 0x004C0890"
+ },
+ {
+  "start": "0x00364480",
+  "observed": false,
+  "note": "pointer at 0x004C089C"
+ },
+ {
+  "start": "0x003644E0",
+  "observed": false,
+  "note": "pointer at 0x004C08A0"
+ },
+ {
+  "start": "0x00364580",
+  "observed": false,
+  "note": "pointer at 0x004C08AC"
+ },
+ {
+  "start": "0x003645F0",
+  "observed": false,
+  "note": "pointer at 0x004C08B0"
+ },
+ {
+  "start": "0x003646C0",
+  "observed": false,
+  "note": "pointer at 0x004C0884"
+ },
+ {
+  "start": "0x003647A0",
+  "observed": false,
+  "note": "pointer at 0x004C0888"
+ },
+ {
+  "start": "0x003648D0",
+  "observed": false,
+  "note": "pointer at 0x004C0894"
+ },
+ {
+  "start": "0x003649B0",
+  "observed": false,
+  "note": "pointer at 0x004C0898"
+ },
+ {
+  "start": "0x00364AF0",
+  "observed": false,
+  "note": "pointer at 0x004C08A4"
+ },
+ {
+  "start": "0x00364BF0",
+  "observed": false,
+  "note": "pointer at 0x004C08A8"
+ },
+ {
+  "start": "0x00364D60",
+  "observed": false,
+  "note": "pointer at 0x004C087C"
+ },
+ {
+  "start": "0x00364DB0",
+  "observed": false,
+  "note": "pointer at 0x004C0880"
+ },
+ {
+  "start": "0x00364E40",
+  "observed": false,
+  "note": "pointer at 0x004C0874"
+ },
+ {
+  "start": "0x00364F20",
+  "observed": false,
+  "note": "pointer at 0x004C0878"
+ },
+ {
+  "start": "0x003650E0",
+  "observed": false,
+  "note": "pointer at 0x004C0808"
+ },
+ {
+  "start": "0x00365330",
+  "observed": false,
+  "note": "pointer at 0x004C0810"
+ },
+ {
+  "start": "0x00365620",
+  "observed": false,
+  "note": "pointer at 0x004C094C"
+ },
+ {
+  "start": "0x00365690",
+  "observed": false,
+  "note": "pointer at 0x004C0950"
+ },
+ {
+  "start": "0x00365750",
+  "observed": false,
+  "note": "pointer at 0x004C095C"
+ },
+ {
+  "start": "0x003657C0",
+  "observed": false,
+  "note": "pointer at 0x004C0960"
+ },
+ {
+  "start": "0x00365890",
+  "observed": false,
+  "note": "pointer at 0x004C096C"
+ },
+ {
+  "start": "0x00365920",
+  "observed": false,
+  "note": "pointer at 0x004C0970"
+ },
+ {
+  "start": "0x00365A20",
+  "observed": false,
+  "note": "pointer at 0x004C0944"
+ },
+ {
+  "start": "0x00365B20",
+  "observed": false,
+  "note": "pointer at 0x004C0948"
+ },
+ {
+  "start": "0x00365C90",
+  "observed": false,
+  "note": "pointer at 0x004C0954"
+ },
+ {
+  "start": "0x00365D90",
+  "observed": false,
+  "note": "pointer at 0x004C0958"
+ },
+ {
+  "start": "0x00365F00",
+  "observed": false,
+  "note": "pointer at 0x004C0964"
+ },
+ {
+  "start": "0x00366020",
+  "observed": false,
+  "note": "pointer at 0x004C0968"
+ },
+ {
+  "start": "0x003661C0",
+  "observed": false,
+  "note": "pointer at 0x004C093C"
+ },
+ {
+  "start": "0x00366230",
+  "observed": false,
+  "note": "pointer at 0x004C0940"
+ },
+ {
+  "start": "0x003662F0",
+  "observed": false,
+  "note": "pointer at 0x004C0934"
+ },
+ {
+  "start": "0x003663E0",
+  "observed": false,
+  "note": "pointer at 0x004C0938"
+ },
+ {
+  "start": "0x00366870",
+  "observed": false,
+  "note": "pointer at 0x004C08D0"
+ },
+ {
+  "start": "0x00366BA0",
+  "observed": false,
+  "note": "pointer at 0x004C0A1C"
+ },
+ {
+  "start": "0x00366C00",
+  "observed": false,
+  "note": "pointer at 0x004C0A20"
+ },
+ {
+  "start": "0x00366CA0",
+  "observed": false,
+  "note": "pointer at 0x004C0A0C"
+ },
+ {
+  "start": "0x00366CF0",
+  "observed": false,
+  "note": "pointer at 0x004C0A10"
+ },
+ {
+  "start": "0x00366D80",
+  "observed": false,
+  "note": "pointer at 0x004C0A2C"
+ },
+ {
+  "start": "0x00366ED0",
+  "observed": false,
+  "note": "pointer at 0x004C0A14"
+ },
+ {
+  "start": "0x00366FC0",
+  "observed": false,
+  "note": "pointer at 0x004C0A18"
+ },
+ {
+  "start": "0x00367120",
+  "observed": false,
+  "note": "pointer at 0x004C0A04"
+ },
+ {
+  "start": "0x00367210",
+  "observed": false,
+  "note": "pointer at 0x004C0A08"
+ },
+ {
+  "start": "0x00367360",
+  "observed": false,
+  "note": "pointer at 0x004C0A24"
+ },
+ {
+  "start": "0x00367470",
+  "observed": false,
+  "note": "pointer at 0x004C0A28"
+ },
+ {
+  "start": "0x00367600",
+  "observed": false,
+  "note": "pointer at 0x004C09FC"
+ },
+ {
+  "start": "0x00367650",
+  "observed": false,
+  "note": "pointer at 0x004C0A00"
+ },
+ {
+  "start": "0x003676D0",
+  "observed": false,
+  "note": "pointer at 0x004C09F4"
+ },
+ {
+  "start": "0x003677B0",
+  "observed": false,
+  "note": "pointer at 0x004C09F8"
+ },
+ {
+  "start": "0x00367990",
+  "observed": false,
+  "note": "pointer at 0x004C0988"
+ },
+ {
+  "start": "0x00367BE0",
+  "observed": false,
+  "note": "pointer at 0x004C0990"
+ },
+ {
+  "start": "0x00367EC0",
+  "observed": false,
+  "note": "pointer at 0x004C0ADC"
+ },
+ {
+  "start": "0x00367F30",
+  "observed": false,
+  "note": "pointer at 0x004C0AE0"
+ },
+ {
+  "start": "0x00368010",
+  "observed": false,
+  "note": "pointer at 0x004C0ACC"
+ },
+ {
+  "start": "0x00368080",
+  "observed": false,
+  "note": "pointer at 0x004C0AD0"
+ },
+ {
+  "start": "0x00368150",
+  "observed": false,
+  "note": "pointer at 0x004C0AEC"
+ },
+ {
+  "start": "0x003681E0",
+  "observed": false,
+  "note": "pointer at 0x004C0AF0"
+ },
+ {
+  "start": "0x003682F0",
+  "observed": false,
+  "note": "pointer at 0x004C0AD4"
+ },
+ {
+  "start": "0x00368400",
+  "observed": false,
+  "note": "pointer at 0x004C0AD8"
+ },
+ {
+  "start": "0x00368590",
+  "observed": false,
+  "note": "pointer at 0x004C0AC4"
+ },
+ {
+  "start": "0x00368690",
+  "observed": false,
+  "note": "pointer at 0x004C0AC8"
+ },
+ {
+  "start": "0x00368810",
+  "observed": false,
+  "note": "pointer at 0x004C0AE4"
+ },
+ {
+  "start": "0x00368930",
+  "observed": false,
+  "note": "pointer at 0x004C0AE8"
+ },
+ {
+  "start": "0x00368AF0",
+  "observed": false,
+  "note": "pointer at 0x004C0ABC"
+ },
+ {
+  "start": "0x00368B50",
+  "observed": false,
+  "note": "pointer at 0x004C0AC0"
+ },
+ {
+  "start": "0x00368C10",
+  "observed": false,
+  "note": "pointer at 0x004C0AB4"
+ },
+ {
+  "start": "0x00368D10",
+  "observed": false,
+  "note": "pointer at 0x004C0AB8"
+ },
+ {
+  "start": "0x00369180",
+  "observed": false,
+  "note": "pointer at 0x004C0A50"
+ },
+ {
+  "start": "0x00369460",
+  "observed": false,
+  "note": "pointer at 0x004C0B9C"
+ },
+ {
+  "start": "0x003695B0",
+  "observed": false,
+  "note": "pointer at 0x004C0B8C"
+ },
+ {
+  "start": "0x00369620",
+  "observed": false,
+  "note": "pointer at 0x004C0BAC"
+ },
+ {
+  "start": "0x003696B0",
+  "observed": false,
+  "note": "pointer at 0x004C0BB0"
+ },
+ {
+  "start": "0x003697C0",
+  "observed": false,
+  "note": "pointer at 0x004C0B94"
+ },
+ {
+  "start": "0x003698D0",
+  "observed": false,
+  "note": "pointer at 0x004C0B98"
+ },
+ {
+  "start": "0x00369A60",
+  "observed": false,
+  "note": "pointer at 0x004C0B84"
+ },
+ {
+  "start": "0x00369B60",
+  "observed": false,
+  "note": "pointer at 0x004C0BA4"
+ },
+ {
+  "start": "0x00369C90",
+  "observed": false,
+  "note": "pointer at 0x004C0BA8"
+ },
+ {
+  "start": "0x00369DE8",
+  "observed": false,
+  "note": "pointer at 0x000CA31E"
+ },
+ {
+  "start": "0x00369E50",
+  "observed": false,
+  "note": "pointer at 0x004C0B7C"
+ },
+ {
+  "start": "0x00369EB0",
+  "observed": false,
+  "note": "pointer at 0x004C0B74"
+ },
+ {
+  "start": "0x0036A2B0",
+  "observed": false,
+  "note": "pointer at 0x004C0B10"
+ },
+ {
+  "start": "0x0036A5A0",
+  "observed": false,
+  "note": "pointer at 0x004C0C6C"
+ },
+ {
+  "start": "0x0036A640",
+  "observed": false,
+  "note": "pointer at 0x004C0C70"
+ },
+ {
+  "start": "0x0036A750",
+  "observed": false,
+  "note": "pointer at 0x004C0C4C"
+ },
+ {
+  "start": "0x0036A7C0",
+  "observed": false,
+  "note": "pointer at 0x004C0C50"
+ },
+ {
+  "start": "0x0036A890",
+  "observed": false,
+  "note": "pointer at 0x004C0C5C"
+ },
+ {
+  "start": "0x0036A8F0",
+  "observed": false,
+  "note": "pointer at 0x004C0C60"
+ },
+ {
+  "start": "0x0036A9A0",
+  "observed": false,
+  "note": "pointer at 0x004C0C64"
+ },
+ {
+  "start": "0x0036AA60",
+  "observed": false,
+  "note": "pointer at 0x004C0C68"
+ },
+ {
+  "start": "0x0036AB90",
+  "observed": false,
+  "note": "pointer at 0x004C0C44"
+ },
+ {
+  "start": "0x0036AC30",
+  "observed": false,
+  "note": "pointer at 0x004C0C48"
+ },
+ {
+  "start": "0x0036AD30",
+  "observed": false,
+  "note": "pointer at 0x004C0C54"
+ },
+ {
+  "start": "0x0036ADB0",
+  "observed": false,
+  "note": "pointer at 0x004C0C58"
+ },
+ {
+  "start": "0x0036AE90",
+  "observed": false,
+  "note": "pointer at 0x004C0C3C"
+ },
+ {
+  "start": "0x0036AEE0",
+  "observed": false,
+  "note": "pointer at 0x004C0C40"
+ },
+ {
+  "start": "0x0036AF70",
+  "observed": false,
+  "note": "pointer at 0x004C0C34"
+ },
+ {
+  "start": "0x0036AFE0",
+  "observed": false,
+  "note": "pointer at 0x004C0C38"
+ },
+ {
+  "start": "0x0036B170",
+  "observed": false,
+  "note": "pointer at 0x004C0BC8"
+ },
+ {
+  "start": "0x0036B260",
+  "observed": false,
+  "note": "pointer at 0x004C0BF0"
+ },
+ {
+  "start": "0x0036B300",
+  "observed": false,
+  "note": "pointer at 0x004C0BE0"
+ },
+ {
+  "start": "0x0036B3C0",
+  "observed": false,
+  "note": "pointer at 0x004C0BD8"
+ },
+ {
+  "start": "0x0036B460",
+  "observed": false,
+  "note": "pointer at 0x004C09B0"
+ },
+ {
+  "start": "0x0036B5A0",
+  "observed": false,
+  "note": "pointer at 0x004C09A0"
+ },
+ {
+  "start": "0x0036B800",
+  "observed": false,
+  "note": "pointer at 0x004C09A8"
+ },
+ {
+  "start": "0x0036BB00",
+  "observed": false,
+  "note": "pointer at 0x004C0998"
+ },
+ {
+  "start": "0x0036BD00",
+  "observed": false,
+  "note": "pointer at 0x004C0830"
+ },
+ {
+  "start": "0x0036BEC0",
+  "observed": false,
+  "note": "pointer at 0x004C0820"
+ },
+ {
+  "start": "0x0036C140",
+  "observed": false,
+  "note": "pointer at 0x004C0828"
+ },
+ {
+  "start": "0x0036C460",
+  "observed": false,
+  "note": "pointer at 0x004C0818"
+ },
+ {
+  "start": "0x0036EBCC",
+  "observed": false,
+  "note": "pointer at 0x0036EB54"
+ },
+ {
+  "start": "0x00373B34",
+  "observed": false,
+  "note": "pointer at 0x00373ACB"
+ },
+ {
+  "start": "0x00373CA0",
+  "observed": false,
+  "note": "pointer at 0x00373BF6"
+ },
+ {
+  "start": "0x00378724",
+  "observed": false,
+  "note": "pointer at 0x003786A9"
+ },
+ {
+  "start": "0x0037A420",
+  "observed": false,
+  "note": "pointer at 0x003783E2"
+ },
+ {
+  "start": "0x0037AD74",
+  "observed": false,
+  "note": "pointer at 0x003763B3"
+ },
+ {
+  "start": "0x0037AD98",
+  "observed": false,
+  "note": "pointer at 0x00376330"
+ },
+ {
+  "start": "0x0037B088",
+  "observed": false,
+  "note": "pointer at 0x003760D1"
+ },
+ {
+  "start": "0x0037B260",
+  "observed": false,
+  "note": "pointer at 0x003732B2"
+ },
+ {
+  "start": "0x0037B5B0",
+  "observed": false,
+  "note": "pointer at 0x0036EE06"
+ },
+ {
+  "start": "0x0037B5C0",
+  "observed": false,
+  "note": "pointer at 0x0036E1C7"
+ },
+ {
+  "start": "0x0037B5E8",
+  "observed": false,
+  "note": "pointer at 0x0036D292"
+ },
+ {
+  "start": "0x0037B5EC",
+  "observed": false,
+  "note": "pointer at 0x0036D298"
+ },
+ {
+  "start": "0x0037B640",
+  "observed": false,
+  "note": "pointer at 0x0036D212"
+ },
+ {
+  "start": "0x0037B644",
+  "observed": false,
+  "note": "pointer at 0x0036D21B"
+ },
+ {
+  "start": "0x0037B648",
+  "observed": false,
+  "note": "pointer at 0x0036D3D2"
+ },
+ {
+  "start": "0x0037B650",
+  "observed": false,
+  "note": "pointer at 0x0036D3E1"
+ },
+ {
+  "start": "0x0037B658",
+  "observed": false,
+  "note": "pointer at 0x0036D3F1"
+ },
+ {
+  "start": "0x0037B718",
+  "observed": false,
+  "note": "pointer at 0x00373998"
+ },
+ {
+  "start": "0x0037B720",
+  "observed": false,
+  "note": "pointer at 0x0037398E"
+ },
+ {
+  "start": "0x0037B7D8",
+  "observed": false,
+  "note": "pointer at 0x0036F270"
+ },
+ {
+  "start": "0x0037EDC8",
+  "observed": false,
+  "note": "pointer at 0x0037EF7B"
+ },
+ {
+  "start": "0x0037EDCF",
+  "observed": false,
+  "note": "pointer at 0x0037EF73"
+ },
+ {
+  "start": "0x0037EDD8",
+  "observed": false,
+  "note": "pointer at 0x0037EF19"
+ },
+ {
+  "start": "0x0037EE2C",
+  "observed": false,
+  "note": "pointer at 0x0037F0AA"
+ },
+ {
+  "start": "0x0037F88D",
+  "observed": false,
+  "note": "pointer at 0x0037EE68"
+ },
+ {
+  "start": "0x0037FFFF",
+  "observed": false,
+  "note": "pointer at 0x0037EDBC"
+ },
+ {
+  "start": "0x00380000",
+  "observed": false,
+  "note": "pointer at 0x0037B76B"
+ },
+ {
+  "start": "0x003803C0",
+  "observed": false,
+  "note": "pointer at 0x0037ED2C"
+ },
+ {
+  "start": "0x00380412",
+  "observed": false,
+  "note": "pointer at 0x0037ED74"
+ },
+ {
+  "start": "0x003806DE",
+  "observed": false,
+  "note": "pointer at 0x0037EE28"
+ },
+ {
+  "start": "0x00380700",
+  "observed": false,
+  "note": "pointer at 0x004AC6BC"
+ },
+ {
+  "start": "0x00380CDC",
+  "observed": false,
+  "note": "pointer at 0x0037EE24"
+ },
+ {
+  "start": "0x00380E00",
+  "observed": false,
+  "note": "pointer at 0x004ABCBC"
+ },
+ {
+  "start": "0x0038478E",
+  "observed": false,
+  "note": "pointer at 0x0037EE6C"
+ },
+ {
+  "start": "0x0038631C",
+  "observed": false,
+  "note": "pointer at 0x003815DC"
+ },
+ {
+  "start": "0x004AA5E8",
+  "observed": false,
+  "note": "pointer at 0x0031C92A"
+ },
+ {
+  "start": "0x004AB964",
+  "observed": false,
+  "note": "pointer at 0x00238A4F"
+ },
+ {
+  "start": "0x004AE0B8",
+  "observed": false,
+  "note": "pointer at 0x0031C902"
+ },
+ {
+  "start": "0x004B0220",
+  "observed": false,
+  "note": "pointer at 0x0031CB26"
+ }
+]
