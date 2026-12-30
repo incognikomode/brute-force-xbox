@@ -1306,8 +1306,39 @@ index 5128a6d..d41bb45 100644
 +}
 +
  #endif /* _WIN32 */
+diff --git a/a/xboxrecomp/src/hle/audio_output_xaudio2.cpp b/b/xboxrecomp/src/hle/audio_output_xaudio2.cpp
+index 7ffa202..3931939 100644
+--- a/a/xboxrecomp/src/hle/audio_output_xaudio2.cpp
++++ b/b/xboxrecomp/src/hle/audio_output_xaudio2.cpp
+@@ -111,11 +111,11 @@ bool meter_on;
+    before the master's volume, and a muted run (RECOMP_MUTE) can still be
+    measured. */
+ IXAudio2SubmixVoice *meter_mix;
+-/* The I3DL2 room (recomp_audio_output_set_reverb): one mono-in submix with
++/* The I3DL2 room (recomp_audio_output_set_reverb): one stereo-in submix with
+    XAudio2's reverb, which takes I3DL2 parameters as the console's does.
+    Silent (volume 0) until a title describes a room. */
+ IXAudio2SubmixVoice *reverb_voice;
+-uint32_t reverb_inputs;             /* 1, or 2 where the reverb would not take mono */
++uint32_t reverb_inputs;             /* 2: see where it is made */
+ Submix submixes[kSubmixCount];
+ /* The APU path's stream (recomp_audio_output_mix_*): one float source voice
+    of RECOMP_MIX_CHANNELS, the six speakers folded onto the mix by
+@@ -545,7 +545,11 @@ extern "C" void recomp_audio_output_initialize(void)
+             XAUDIO2_VOICE_DETAILS details{};
+             master->GetVoiceDetails(&details);
+             const uint32_t outs = master_channels == 6 ? 6u : 2u;
+-            for (uint32_t ins = 1; ins <= 2 && !reverb_voice; ++ins) {
++            /* Two channels in, never one: with a mono input XAudio2's reverb puts out
++               samples of 1e10 to 1e27 (seen with the effect run by itself, at any room),
++               which the mix never recovers from -- Brute Force was silent from the
++               first mission on. The same room fed in stereo peaks at 0.3. */
++            for (uint32_t ins = 2; ins <= 2 && !reverb_voice; ++ins) {
+                 IUnknown *apo = nullptr;
+                 if (FAILED(XAudio2CreateReverb(&apo, 0))) break;
+                 /* Keep the effect disabled until a valid room is configured. An unconfigured reverb can emit non-finite samples even at zero send volume. */
 diff --git a/a/xboxrecomp/src/hle/hle_d3d8.c b/b/xboxrecomp/src/hle/hle_d3d8.c
-index 053f19d..6c9228c 100644
+index 053f19d..7684564 100644
 --- a/a/xboxrecomp/src/hle/hle_d3d8.c
 +++ b/b/xboxrecomp/src/hle/hle_d3d8.c
 @@ -71,6 +71,8 @@
@@ -1440,7 +1471,15 @@ index 053f19d..6c9228c 100644
      if (FAILED(g_shadow->lpVtbl->GetBackBuffer(g_shadow, 0, 0, &surf)) || !surf)
          return -1;
      if (FAILED(surf->lpVtbl->LockRect(surf, &lr, NULL, D3DLOCK_READONLY))) {
-@@ -2823,6 +2875,8 @@ static void swap_timing_report(void)
+@@ -2710,6 +2762,7 @@ HLE_EXPORT(D3DDevice_Clear)
+     first_call(&seen, "D3DDevice_Clear", HLE_ARG(2));
+     if (original_missing(hle_original_D3DDevice_Clear, "D3DDevice_Clear"))
+         HLE_RETURN(0x80004005u);
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_Clear);
+     hle_d3d8_push_skip();   /* its own clear methods: cleared here, not by the walk */
+     if (g_shadow) {
+@@ -2823,6 +2876,8 @@ static void swap_timing_report(void)
          return;
      QueryPerformanceFrequency(&qpf);
      ms = 1000.0 / (double)qpf.QuadPart / (double)g_swap_timed;
@@ -1449,7 +1488,7 @@ index 053f19d..6c9228c 100644
      fprintf(stderr, "[HLE-D3D8] swap timing over %lu frames: gate wait %.2f ms, "
              "title's Swap %.2f ms, rest of frame %.2f ms (per frame)\n",
              g_swap_timed, (double)g_swap_gate_ticks * ms,
-@@ -2895,7 +2949,9 @@ static void held_redraw(void)
+@@ -2895,7 +2950,9 @@ static void held_redraw(void)
          g_overlay_shown = g_overlay_set;
          g_overlay_set = -1;
      }
@@ -1459,7 +1498,7 @@ index 053f19d..6c9228c 100644
      xbox_D3D8Represent();
  }
  
-@@ -2984,6 +3040,13 @@ static void overlay_frame(void)
+@@ -2984,6 +3041,13 @@ static void overlay_frame(void)
      }
  
      g_overlay_shown = enabled;
@@ -1473,7 +1512,7 @@ index 053f19d..6c9228c 100644
      d3d8_overlay_set_text(enabled ? line : NULL);
  }
  
-@@ -3101,7 +3164,7 @@ static int cpu_frame_upload(uint32_t surface, const char *how)
+@@ -3101,7 +3165,7 @@ static int cpu_frame_upload(uint32_t surface, const char *how)
              out[x * 4u + 3u] = 0xFF;
          }
      }
@@ -1482,7 +1521,7 @@ index 053f19d..6c9228c 100644
      if (g_cpu_frame_logged < 4) {
          g_cpu_frame_logged++;
          fprintf(stderr, "[HLE-D3D8] swap %lu: the back buffer (0x%08X, %ux%u) was written by "
-@@ -3126,11 +3189,12 @@ void hle_d3d8_cpu_frame_repeat(void)
+@@ -3126,11 +3190,12 @@ void hle_d3d8_cpu_frame_repeat(void)
   * the last draw goes down first, under what is drawn next. */
  static void cpu_frame_underlay(void)
  {
@@ -1496,7 +1535,7 @@ index 053f19d..6c9228c 100644
  }
  
  static int cpu_frame_present(void)
-@@ -3139,11 +3203,17 @@ static int cpu_frame_present(void)
+@@ -3139,11 +3204,17 @@ static int cpu_frame_present(void)
      uint32_t hash = 2166136261u;
      unsigned long changes = g_screen_changes;
      const uint8_t *src;
@@ -1515,7 +1554,7 @@ index 053f19d..6c9228c 100644
      if (changes != g_cpu_frame_changes) {
          /* The host drew into the screen: its frame is the picture. */
          g_cpu_frame_changes = changes;
-@@ -3152,7 +3222,7 @@ static int cpu_frame_present(void)
+@@ -3152,7 +3223,7 @@ static int cpu_frame_present(void)
      }
      src = cpu_frame_pixels(surface, &w, &h, &pitch, &bpp, &data);
      if (!src)
@@ -1524,7 +1563,7 @@ index 053f19d..6c9228c 100644
  
      /* A sample of the picture, not all of it: one word in 16 of every fourth
       * row changes when a movie frame does. */
-@@ -3168,7 +3238,7 @@ static int cpu_frame_present(void)
+@@ -3168,7 +3239,7 @@ static int cpu_frame_present(void)
          g_cpu_frame_live = 1;
      g_cpu_frame_hash = hash;
      if (g_cpu_frame_live)
@@ -1533,7 +1572,7 @@ index 053f19d..6c9228c 100644
      return g_cpu_frame_live;
  }
  
-@@ -3200,6 +3270,7 @@ static void frame_end_shadow(void)
+@@ -3200,6 +3271,7 @@ static void frame_end_shadow(void)
              LARGE_INTEGER a, b;
              QueryPerformanceCounter(&a);
              hle_d3d8_defer_flush();
@@ -1541,7 +1580,7 @@ index 053f19d..6c9228c 100644
              QueryPerformanceCounter(&b);
              g_swap_flush_ticks += b.QuadPart - a.QuadPart;
              if (b.QuadPart - a.QuadPart > g_swap_flush_max)
-@@ -3219,7 +3290,7 @@ static void frame_end_shadow(void)
+@@ -3219,7 +3291,7 @@ static void frame_end_shadow(void)
           * finished frame, before the dump so captures show it. */
          g_movie_drawn = 0;
          if (g_overlay_enabled && g_overlay_updated) {
@@ -1550,7 +1589,7 @@ index 053f19d..6c9228c 100644
              g_movie_drawn = 1;
          } else if (g_movie_phys &&
                     (!g_movie_sampled || movie_layer_mode() == 1 ||
-@@ -3238,7 +3309,7 @@ static void frame_end_shadow(void)
+@@ -3238,7 +3310,7 @@ static void frame_end_shadow(void)
               * the layer shows its promo exactly (RECOMP_XMV_LAYER=1). The
               * cost is that anything drawn over such a movie is covered,
               * which is why RECOMP_XMV_LAYER=0 turns this case off. */
@@ -1559,7 +1598,7 @@ index 053f19d..6c9228c 100644
              g_movie_drawn = 1;
          } else if (cpu_frame_present()) {
              g_movie_drawn = 1;
-@@ -3253,6 +3324,7 @@ static void frame_end_shadow(void)
+@@ -3253,6 +3325,7 @@ static void frame_end_shadow(void)
          g_inline_begin_frame = 0;
          g_inline_vdata_frame = 0;
          g_frame_draws = 0;
@@ -1567,7 +1606,7 @@ index 053f19d..6c9228c 100644
          overlay_frame();                 /* after the dump: not in the captures */
          {
              LARGE_INTEGER a, b;
-@@ -3712,6 +3784,7 @@ static void shadow_read_declaration(int slot, uint32_t handle)
+@@ -3712,6 +3785,7 @@ static void shadow_read_declaration(int slot, uint32_t handle)
  
      uint32_t base = 0xFFFFFFFFu;
  
@@ -1575,7 +1614,7 @@ index 053f19d..6c9228c 100644
      p->has_declaration = 0;
      p->extent = 0;
      memset(p->reg_end, 0, sizeof p->reg_end);
-@@ -4105,6 +4178,8 @@ HLE_EXPORT(D3DDevice_LoadVertexShaderProgram)
+@@ -4105,6 +4179,8 @@ HLE_EXPORT(D3DDevice_LoadVertexShaderProgram)
              host_vsh_delete_shader(g_slot_host[address]);
          g_slot_loaded[address] = SUCCEEDED(hr);
          g_slot_host[address] = SUCCEEDED(hr) ? host : 0;
@@ -1584,7 +1623,7 @@ index 053f19d..6c9228c 100644
          if (!valid || !slot_program_cached(host) || g_slot_programs[g_slot_program_count - 1].host == host) {
              /* a new program, or one that could not be made: worth a line */
              if (logged < 64 && !(valid && hr == S_OK && g_slot_reloads && slot_program_cached(host) &&
-@@ -4247,11 +4322,86 @@ static uint32_t inline_color(const float *c)   /* r, g, b, a -> D3DCOLOR */
+@@ -4247,11 +4323,115 @@ static uint32_t inline_color(const float *c)   /* r, g, b, a -> D3DCOLOR */
   * and the recording already holds exactly that: sixteen float4s a vertex. So
   * the program gets that layout for this one draw, and its own declaration
   * back afterwards for the stream draws that follow. */
@@ -1608,12 +1647,24 @@ index 053f19d..6c9228c 100644
 +    const uint8_t *p = (const uint8_t *)verts;
 +    float lo = 1e30f, hi = -1e30f;
 +    uint32_t i;
++    {
++        static int kinds = -1; static struct { uint32_t vs, stride; int c, zc, one; } seen[128]; static int ns;
++        if (kinds < 0) kinds = getenv("RECOMP_TRACE_INLINE_KINDS") != NULL;
++        if (kinds && ns < 128 && p && stride >= 16u) {
++            const float *v = (const float *)p; int c = g_inline_centre, zc = v[2] == 0 ? 0 : v[2] == 1 ? 1 : 2, one = g_inline_vs && g_shadow_vs == g_inline_vs;
++            for (i = 0; i < (uint32_t)ns; i++) if (seen[i].vs == g_shadow_vs && seen[i].stride == stride && seen[i].c == c && seen[i].zc == zc && seen[i].one == one) break;
++            if (i == (uint32_t)ns) { seen[ns].vs = g_shadow_vs; seen[ns].stride = stride; seen[ns].c = c; seen[ns].zc = zc; seen[ns].one = one; ns++;
++                fprintf(stderr, "[KIND2] swap %lu: program 0x%08X (inline's %d) stride %u prims %u centre %d own %d first %.2f %.2f %g %g\n", g_shadow_swaps, g_shadow_vs, one, stride, prims, c, g_own_layout, v[0], v[1], v[2], v[3]); }
++        }
++    }
 +    if (g_inline_centre || g_own_layout || !g_inline_vs || g_shadow_vs != g_inline_vs || !p || stride < 8u)
 +        return g_inline_centre;
 +    for (i = 0; i < prims * 4u && i < 4u; i++, p += stride) {
 +        float x = *(const float *)p;
 +        if (x < lo) lo = x;
 +        if (x > hi) hi = x;
++        if (stride >= 12u && ((const float *)p)[2] != 0.0f)
++            return 0;                /* in the world, not on the screen */
 +    }
 +    return hi - lo < 0.9f * (float)g_shadow_width;
 +}
@@ -1640,7 +1691,24 @@ index 053f19d..6c9228c 100644
 +        if (v[1] < top) top = v[1];
 +        if (v[1] > low) low = v[1];
 +    }
++    /* Text and HUD lie at depth 0. What has a depth stands in the world: the flame of
++     * a torch, a laser beam. Centred with the HUD, it burned beside its torch. */
 +    g_inline_centre = hi - lo < 0.9f * (float)g_shadow_width;
++    for (k = 0; k < n && g_inline_centre; k++)
++        if (g_inline_verts[k][0][2] != 0.0f)
++            g_inline_centre = 0;
++    {   /* RECOMP_TRACE_INLINE_KINDS=1: each kind of point by point draw once */
++        static int kinds = -1; static struct { uint32_t vs, zt, zw, f, x; int zc, wc; } seen[96]; static int ns; int i;
++        if (kinds < 0) kinds = getenv("RECOMP_TRACE_INLINE_KINDS") != NULL;
++        if (kinds && ns < 96) {
++            const float *v = g_inline_verts[0][0]; float z1 = v[2], z2 = v[2]; int zc, wc;
++            for (k = 1; k < n; k++) { float z = g_inline_verts[k][0][2]; if (z < z1) z1 = z; if (z > z2) z2 = z; }
++            zc = z1 == 0 && z2 == 0 ? 0 : z1 == 1 && z2 == 1 ? 1 : z1 == z2 ? 2 : 3; wc = v[3] == 1 ? 1 : v[3] == 0 ? 0 : 2;
++            for (i = 0; i < ns; i++) if (seen[i].vs == g_shadow_vs && seen[i].f == g_inline_xpt && seen[i].zc == zc && seen[i].wc == wc) break;
++            if (i == ns) { seen[ns].vs = g_shadow_vs; seen[ns].f = g_inline_xpt; seen[ns].zc = zc; seen[ns].wc = wc; ns++;
++                fprintf(stderr, "[KIND] swap %lu: program 0x%08X primitive %u, %u vertices, x %.1f..%.1f y %.1f..%.1f z %g..%g w %g\n", g_shadow_swaps, g_shadow_vs, g_inline_xpt, n, lo, hi, top, low, z1, z2, v[3]); }
++        }
++    }
 +    if (trace < 0)
 +        trace = getenv("RECOMP_TRACE_INLINE") ? atoi(getenv("RECOMP_TRACE_INLINE")) : 0;
 +    if (trace && g_shadow_swaps == (unsigned long)trace)
@@ -1672,7 +1740,7 @@ index 053f19d..6c9228c 100644
      static int notes;
  
      if (notes++ < 2) {
-@@ -4272,26 +4422,51 @@ static void inline_draw_program(uint32_t n)
+@@ -4272,26 +4452,56 @@ static void inline_draw_program(uint32_t n)
          return;
      }
      p = &g_programs[g_shadow_vs_slot];
@@ -1718,6 +1786,11 @@ index 053f19d..6c9228c 100644
 -    hle_d3d8_shadow_draw(g_inline_xpt, n, g_inline_verts, sizeof g_inline_verts[0], 0);
 +    if (two_d_by_draw()) {
 +        inline_place(n);
++        /* Text and HUD are a position, a colour and a texture place. Particles carry
++         * far more, and their "position" is only a number to look the real one up by:
++         * centred with the HUD, fire burned beside its torch. */
++        if (regs > 4)
++            g_inline_centre = 0;
 +        g_inline_vs = g_shadow_vs;
 +    }
 +    g_own_layout++;
@@ -1731,7 +1804,7 @@ index 053f19d..6c9228c 100644
      g_inline_drawn++;
  }
  
-@@ -4350,16 +4525,73 @@ static int draw_registers(uint32_t xpt, uint32_t nverts, const float (*verts)[16
+@@ -4350,16 +4560,73 @@ static int draw_registers(uint32_t xpt, uint32_t nverts, const float (*verts)[16
      p->other_streams = 0;
      p->expanded_bytes = 0;
      p->base_stream = 0;
@@ -1806,7 +1879,15 @@ index 053f19d..6c9228c 100644
  /* The current value of each input register (SET_VERTEX_DATA* outside a
   * begin/end pair, g_inline_cur): what a program reads from a register no
   * array feeds. */
-@@ -4562,8 +4794,7 @@ HLE_EXPORT(D3DDevice_SetVertexDataColor)
+@@ -4553,6 +4820,7 @@ HLE_EXPORT(D3DDevice_SetVertexDataColor)
+     if (original_missing(hle_original_D3DDevice_SetVertexDataColor,
+                          "D3DDevice_SetVertexDataColor"))
+         return;
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_SetVertexDataColor);
+     hle_d3d8_push_skip();   /* its own vertex writes: drawn here, not by the walk */
+     if (g_shadow) {
+@@ -4562,8 +4830,7 @@ HLE_EXPORT(D3DDevice_SetVertexDataColor)
          v[1] = (float)((color >>  8) & 0xFF) / 255.0f;
          v[2] = (float)( color        & 0xFF) / 255.0f;
          v[3] = (float)((color >> 24) & 0xFF) / 255.0f;
@@ -1816,7 +1897,15 @@ index 053f19d..6c9228c 100644
      }
  }
  
-@@ -4585,8 +4816,7 @@ HLE_EXPORT(D3DDevice_SetVertexData2f)
+@@ -4578,6 +4845,7 @@ HLE_EXPORT(D3DDevice_SetVertexData2f)
+     if (original_missing(hle_original_D3DDevice_SetVertexData2f,
+                          "D3DDevice_SetVertexData2f"))
+         return;
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_SetVertexData2f);
+     hle_d3d8_push_skip();   /* its own vertex writes: drawn here, not by the walk */
+     if (g_shadow) {
+@@ -4585,8 +4853,7 @@ HLE_EXPORT(D3DDevice_SetVertexData2f)
  
          memcpy(&v[0], &a, 4);
          memcpy(&v[1], &b, 4);
@@ -1826,7 +1915,39 @@ index 053f19d..6c9228c 100644
      }
  }
  
-@@ -4897,8 +5127,7 @@ HLE_EXPORT(D3DDevice_SetVertexData4f)
+@@ -4621,6 +4888,7 @@ HLE_EXPORT(D3DDevice_Begin)
+         return;
+     g_inline_begin++;
+     g_inline_begin_frame++;
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_Begin);
+     hle_d3d8_push_skip();   /* its own vertex writes: drawn here, not by the walk */
+     g_inline_on = 1;
+@@ -4645,6 +4913,7 @@ HLE_EXPORT(D3DDevice_End)
+      * while the group is open, they reach inline_vertex_data. */
+     if (g_inline_on)
+         hle_d3d8_push_constants_sync();
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_End);
+     hle_d3d8_push_skip();   /* its own vertex writes: drawn here, not by the walk */
+     if (g_inline_on) {
+@@ -4874,6 +5143,7 @@ HLE_EXPORT(D3DDevice_EndPush)
+         fprintf(stderr, "[HLE-D3D8] push buffer: %lu push(es), %lu draw(s) replayed, "
+                 "%lu stopped at another method, %lu with no vertex size\n",
+                 g_push_count, g_push_draws, g_push_other, g_push_nostride);
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_EndPush);
+     hle_d3d8_push_skip();   /* its own draw methods: drawn here, not by the walk */
+ }
+@@ -4890,6 +5160,7 @@ HLE_EXPORT(D3DDevice_SetVertexData4f)
+         return;
+     g_inline_vdata++;
+     g_inline_vdata_frame++;
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_SetVertexData4f);
+     hle_d3d8_push_skip();   /* its own vertex writes: drawn here, not by the walk */
+     if (g_shadow) {
+@@ -4897,8 +5168,7 @@ HLE_EXPORT(D3DDevice_SetVertexData4f)
          float v[4];
  
          memcpy(v, w, sizeof v);
@@ -1836,7 +1957,7 @@ index 053f19d..6c9228c 100644
      }
  }
  
-@@ -5046,7 +5275,10 @@ HLE_EXPORT(D3DDevice_SetViewport)
+@@ -5046,7 +5316,10 @@ HLE_EXPORT(D3DDevice_SetViewport)
      uint32_t viewport = HLE_ARG(0);
  
      first_call(&seen, "D3DDevice_SetViewport", viewport);
@@ -1848,7 +1969,7 @@ index 053f19d..6c9228c 100644
          /* Every distinct viewport the title sets, once, with its caller:
           * where a title computes the rectangle it draws its 3D into. */
          static struct { uint32_t x, y, w, h, from; } seenvp[64];
-@@ -5115,6 +5347,7 @@ HLE_EXPORT(D3DDevice_SetGammaRamp)
+@@ -5115,6 +5388,7 @@ HLE_EXPORT(D3DDevice_SetGammaRamp)
          return;
      if (ramp) {
          const uint8_t *r = (const uint8_t *)HLE_PTR(ramp);
@@ -1856,7 +1977,7 @@ index 053f19d..6c9228c 100644
          d3d8_display_set_gamma(r, r + 256, r + 512);
          if (calls++ < 4)
              fprintf(stderr, "[HLE-D3D8] gamma ramp (flags 0x%X): red 0->%u 64->%u 128->%u "
-@@ -5318,9 +5551,11 @@ static IDirect3DSurface8 *depth_texture_surface(uint32_t texture_va)
+@@ -5318,9 +5592,11 @@ static IDirect3DSurface8 *depth_texture_surface(uint32_t texture_va)
      if (i == 8)
          i = 0;                           /* reuse the oldest; keeps its ref */
      if (cache[i].surface)
@@ -1868,7 +1989,7 @@ index 053f19d..6c9228c 100644
      if (FAILED(t->lpVtbl->GetSurfaceLevel(t, 0, &cache[i].surface)))
          cache[i].surface = NULL;
      else
-@@ -5788,7 +6023,7 @@ HLE_EXPORT(D3DDevice_EnableOverlay)
+@@ -5788,7 +6064,7 @@ HLE_EXPORT(D3DDevice_EnableOverlay)
      g_overlay_enabled = enable != 0;
      if (!enable) {
          g_overlay_updated = 0;
@@ -1877,7 +1998,7 @@ index 053f19d..6c9228c 100644
      }
  }
  
-@@ -5895,7 +6130,7 @@ static void overlay_from_surface(uint32_t surface)
+@@ -5895,7 +6171,7 @@ static void overlay_from_surface(uint32_t surface)
              out[x * 4u + 3u] = 0xFF;
          }
      }
@@ -1886,7 +2007,7 @@ index 053f19d..6c9228c 100644
  }
  
  /* void D3DDevice_UpdateOverlay(D3DSurface *pSurface, const RECT *SrcRect,
-@@ -5932,7 +6167,7 @@ HLE_EXPORT(D3DDevice_UpdateOverlay)
+@@ -5932,7 +6208,7 @@ HLE_EXPORT(D3DDevice_UpdateOverlay)
                      (unsigned long)g_shadow_create_thread);
              fflush(stderr);
          }
@@ -1895,7 +2016,7 @@ index 053f19d..6c9228c 100644
          shadow_dump_frame();          /* F11 and the frame dumps see the movie too */
          host_Swap(g_shadow, 0);
      }
-@@ -5957,6 +6192,15 @@ HLE_EXPORT(D3DDevice_SetRenderTargetFast)
+@@ -5957,6 +6233,15 @@ HLE_EXPORT(D3DDevice_SetRenderTargetFast)
                           "D3DDevice_SetRenderTargetFast"))
          HLE_RETURN(0x80004005u);
      HLE_CALL_ORIGINAL(D3DDevice_SetRenderTargetFast);
@@ -1911,7 +2032,7 @@ index 053f19d..6c9228c 100644
      if (g_shadow)
          shadow_set_render_target(rt, zs);
  }
-@@ -5999,6 +6243,7 @@ HLE_EXPORT(D3DDevice_GetBackBuffer2)
+@@ -5999,6 +6284,7 @@ HLE_EXPORT(D3DDevice_GetBackBuffer2)
      if (g_shadow && g_eax && (int32_t)HLE_ARG(0) <= 0) {
          g_backbuffer_va = g_eax;
          note_swap_surface(g_eax);
@@ -1919,7 +2040,7 @@ index 053f19d..6c9228c 100644
      }
      if (g_shadow && shadow_trace_on())
          fprintf(stderr, "[TRACE swap %lu] GetBackBuffer2(%d) -> 0x%08X data 0x%08X\n",
-@@ -6154,7 +6399,7 @@ static void packed_current(const struct shadow_program *p, int k, uint8_t *dst)
+@@ -6154,7 +6440,7 @@ static void packed_current(const struct shadow_program *p, int k, uint8_t *dst)
      int floats;
      UINT size;
  
@@ -1928,7 +2049,7 @@ index 053f19d..6c9228c 100644
      if (!p->packed_raw[k]) {
          floats = xbox_vsdt_expanded(p->packed_format[k], &size);
          memcpy(dst, v, (size_t)floats * sizeof v[0]);
-@@ -6370,6 +6615,205 @@ static uint8_t *shadow_expand_vertices(const void *verts, UINT vertices, UINT *s
+@@ -6370,6 +6656,205 @@ static uint8_t *shadow_expand_vertices(const void *verts, UINT vertices, UINT *s
      return out;
  }
  
@@ -2134,7 +2255,7 @@ index 053f19d..6c9228c 100644
  /* The host half of every non-indexed draw: the UP draw below and the vertex
   * buffer draws in hle_d3d8_vertex.c. `verts` is already a host pointer to the
   * first vertex; from_buffer only picks the counter the draw lands in. */
-@@ -6395,15 +6839,29 @@ void hle_d3d8_shadow_draw(uint32_t xpt, uint32_t count, const void *verts,
+@@ -6395,15 +6880,29 @@ void hle_d3d8_shadow_draw(uint32_t xpt, uint32_t count, const void *verts,
          g_draws_primitive++;
          return;
      }
@@ -2168,7 +2289,7 @@ index 053f19d..6c9228c 100644
          verts = expanded;
      if (xpt == XPT_LINELOOP) {           /* close the loop: repeat vertex 0 */
          loop = malloc((size_t)(count + 1) * host_stride);
-@@ -6416,6 +6874,8 @@ void hle_d3d8_shadow_draw(uint32_t xpt, uint32_t count, const void *verts,
+@@ -6416,6 +6915,8 @@ void hle_d3d8_shadow_draw(uint32_t xpt, uint32_t count, const void *verts,
          memcpy(loop + (size_t)count * host_stride, verts, host_stride);
          verts = loop;
      }
@@ -2177,7 +2298,7 @@ index 053f19d..6c9228c 100644
      hr = host_DrawPrimitiveUP(g_shadow, pt, prims, verts, host_stride);
      free(loop);
      free(expanded);
-@@ -6438,6 +6898,7 @@ void hle_d3d8_shadow_draw_indexed(uint32_t xpt, uint32_t count, const uint16_t *
+@@ -6438,6 +6939,7 @@ void hle_d3d8_shadow_draw_indexed(uint32_t xpt, uint32_t count, const uint16_t *
                                    const void *verts, uint32_t stride, int from_buffer)
  {
      uint16_t *list = NULL;
@@ -2185,7 +2306,7 @@ index 053f19d..6c9228c 100644
      uint8_t *expanded;
      D3DPRIMITIVETYPE pt;
      UINT prims, vertices = 0, i, n = 0, host_stride = stride, min_index = 0;
-@@ -6507,7 +6968,17 @@ void hle_d3d8_shadow_draw_indexed(uint32_t xpt, uint32_t count, const uint16_t *
+@@ -6507,7 +7009,17 @@ void hle_d3d8_shadow_draw_indexed(uint32_t xpt, uint32_t count, const uint16_t *
          break;
      default:
          if (min_index) {
@@ -2204,7 +2325,7 @@ index 053f19d..6c9228c 100644
              for (i = 0; list && i < count; i++)
                  list[i] = (uint16_t)(idx[i] - min_index);
          }
-@@ -6518,20 +6989,41 @@ void hle_d3d8_shadow_draw_indexed(uint32_t xpt, uint32_t count, const uint16_t *
+@@ -6518,20 +7030,41 @@ void hle_d3d8_shadow_draw_indexed(uint32_t xpt, uint32_t count, const uint16_t *
          g_draws_failed++;
          return;
      }
@@ -2253,7 +2374,23 @@ index 053f19d..6c9228c 100644
      free(expanded);
      if (FAILED(hr))
          g_draws_failed++;
-@@ -6628,6 +7120,7 @@ void hle_d3d8_pb_zpass(uint32_t enable)
+@@ -6555,6 +7088,7 @@ HLE_EXPORT(D3DDevice_DrawVerticesUP)
+     first_call(&seen, "D3DDevice_DrawVerticesUP", xpt);
+     if (original_missing(hle_original_D3DDevice_DrawVerticesUP, "D3DDevice_DrawVerticesUP"))
+         HLE_RETURN(0x80004005u);
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_DrawVerticesUP);
+     hle_d3d8_push_skip();   /* its own draw methods: drawn here, not by the walk */
+     if (data)
+@@ -6576,6 +7110,7 @@ HLE_EXPORT(D3DDevice_DrawIndexedVerticesUP)
+     if (original_missing(hle_original_D3DDevice_DrawIndexedVerticesUP,
+                          "D3DDevice_DrawIndexedVerticesUP"))
+         HLE_RETURN(0x80004005u);
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_DrawIndexedVerticesUP);
+     hle_d3d8_push_skip();   /* its own draw methods: drawn here, not by the walk */
+     if (index_va && data)
+@@ -6628,6 +7163,7 @@ void hle_d3d8_pb_zpass(uint32_t enable)
  {
      if (!visibility_on())
          return;
@@ -2261,7 +2398,7 @@ index 053f19d..6c9228c 100644
      if (enable) {
          UINT sw = g_target_width, sh = g_target_height;
          RhiOcclusion dropped;
-@@ -6682,6 +7175,7 @@ static void visibility_count_all(void)
+@@ -6682,6 +7218,7 @@ static void visibility_count_all(void)
  
          if (g_vis[i].have || !g_vis[i].offset)
              continue;
@@ -2269,7 +2406,7 @@ index 053f19d..6c9228c 100644
          if (rhi_occlusion_result(&g_vis[i].t, &samples) == 0)
              g_vis[i].pixels = (uint32_t)((double)samples * g_vis[i].scale + 0.5);
          else
-@@ -6820,3 +7314,4 @@ unsigned long hle_d3d8_shadow_swaps(void)
+@@ -6820,3 +7357,4 @@ unsigned long hle_d3d8_shadow_swaps(void)
  {
      return g_shadow_swaps;
  }
@@ -3412,7 +3549,7 @@ index 737d5e5..4c2035c 100644
                               UINT prims, const void *vertices, UINT stride);
  HRESULT host_DrawIndexedPrimitiveUP(IDirect3DDevice8 *dev, D3DPRIMITIVETYPE type,
 diff --git a/a/xboxrecomp/src/hle/hle_d3d8_state.c b/b/xboxrecomp/src/hle/hle_d3d8_state.c
-index f3b421b..10c11c2 100644
+index f3b421b..888d284 100644
 --- a/a/xboxrecomp/src/hle/hle_d3d8_state.c
 +++ b/b/xboxrecomp/src/hle/hle_d3d8_state.c
 @@ -105,6 +105,10 @@ static enum rs_layout g_layout = LAYOUT_4627;
@@ -3459,7 +3596,7 @@ index f3b421b..10c11c2 100644
      g_ps_handle = handle;
      g_ps_def = def;
      g_ps_def_ok = 1;
-@@ -709,12 +725,101 @@ static void ps_def_to_render_states(void)
+@@ -709,12 +725,105 @@ static void ps_def_to_render_states(void)
      }
  }
  
@@ -3480,6 +3617,10 @@ index f3b421b..10c11c2 100644
 +{
 +    if (!g_hw_rs_known[state] || g_hw_rs[state] != value)
 +        g_reg_gen++;
++    if (state == 139 && value != 0x1B02u && (!g_hw_rs_known[139] || g_hw_rs[139] != value)) {
++        static int left = 40;
++        if (left > 0) { left--; fprintf(stderr, "[FILL] the title asks for fill mode %X\n", value); }
++    }
 +    g_hw_rs[state] = value;
 +    g_hw_rs_known[state] = 1;
 +}
@@ -3561,7 +3702,7 @@ index f3b421b..10c11c2 100644
      if (g_ps_def && ps_array_on() && state_ready() == 1)
          return guest_rs(xbox == 54 ? XRS_COMPLEX : xbox);
      if (!g_ps_def || (xbox >= 10 && xbox <= 25))
-@@ -806,7 +911,7 @@ static void forward_pixel_shader(IDirect3DDevice8 *dev)
+@@ -806,7 +915,7 @@ static void forward_pixel_shader(IDirect3DDevice8 *dev)
          g_ps_def = 0;
      }
  
@@ -3570,7 +3711,7 @@ index f3b421b..10c11c2 100644
          /* The title turned its pixel shader off. */
          host_combiners_set_pixel_shader(0);
          ps_count_draw(0);
-@@ -904,6 +1009,29 @@ static void forward_pixel_shader(IDirect3DDevice8 *dev)
+@@ -904,6 +1013,29 @@ static void forward_pixel_shader(IDirect3DDevice8 *dev)
       * no stage sampling anything, every model came out a flat white
       * silhouette. */
      token = count & 0xFu;
@@ -3600,7 +3741,7 @@ index f3b421b..10c11c2 100644
      g_ps_dirty = 0;
      host_combiners_set_pixel_shader(token);
  
-@@ -929,6 +1057,7 @@ static void forward_pixel_shader(IDirect3DDevice8 *dev)
+@@ -929,6 +1061,7 @@ static void forward_pixel_shader(IDirect3DDevice8 *dev)
      }
  }
  
@@ -3608,7 +3749,7 @@ index f3b421b..10c11c2 100644
  void hle_d3d8_shadow_apply_states(IDirect3DDevice8 *dev)
  {
      size_t i;
-@@ -937,9 +1066,35 @@ void hle_d3d8_shadow_apply_states(IDirect3DDevice8 *dev)
+@@ -937,9 +1070,35 @@ void hle_d3d8_shadow_apply_states(IDirect3DDevice8 *dev)
      if (!dev || !state_ready())
          return;
  
@@ -3646,7 +3787,7 @@ index f3b421b..10c11c2 100644
  
          if (g_prev_valid && g_prev_rs[x] == v)
 diff --git a/a/xboxrecomp/src/hle/hle_d3d8_texture.c b/b/xboxrecomp/src/hle/hle_d3d8_texture.c
-index fb4e43a..0dbd4af 100644
+index fb4e43a..50594b0 100644
 --- a/a/xboxrecomp/src/hle/hle_d3d8_texture.c
 +++ b/b/xboxrecomp/src/hle/hle_d3d8_texture.c
 @@ -73,6 +73,7 @@ int hle_d3d8_trace_on(void);
@@ -3722,7 +3863,21 @@ index fb4e43a..0dbd4af 100644
          g_skip_format++;
          return 0;
      }
-@@ -465,13 +510,28 @@ static int texels_changed(texture_entry *e, const texture_layout *t,
+@@ -360,6 +405,13 @@ static int read_layout(uint32_t va, texture_layout *t)
+     /* Data is physical; tolerate it arriving with the window's high bits. */
+     t->phys = data & 0x0FFFFFFF;
+     if (!data || (uint64_t)t->phys + bytes > CONTIG_SIZE) {
++        static uint32_t said[32][2]; static int n; int i;   /* say which, once each */
++        for (i = 0; i < n && (said[i][0] != data || said[i][1] != format); i++) ;
++        if (i == n && n < 32) {
++            said[n][0] = data; said[n++][1] = format;
++            fprintf(stderr, "[TEX] out of range: data %08X format %08X, %ux%u, %llu bytes, bind %lu\n",
++                    data, format, t->width, t->height, (unsigned long long)bytes, g_bound_count);
++        }
+         g_skip_range++;
+         return 0;
+     }
+@@ -465,13 +517,28 @@ static int texels_changed(texture_entry *e, const texture_layout *t,
                            unsigned long now)
  {
      static int full_every = -1;
@@ -3753,7 +3908,7 @@ index fb4e43a..0dbd4af 100644
          return 0;
      e->quick = quick;
      e->full_swap = now;
-@@ -734,6 +794,7 @@ static void framebuffer_probe(texture_entry *e, unsigned long now)
+@@ -734,6 +801,7 @@ static void framebuffer_probe(texture_entry *e, unsigned long now)
          return;
      last = now;
  
@@ -3761,7 +3916,7 @@ index fb4e43a..0dbd4af 100644
      if (FAILED(e->host->lpVtbl->GetSurfaceLevel(e->host, 0, &surf)) || !surf) {
          fprintf(stderr, "[HLE-D3D8] fb probe: no level 0 surface on texture "
                  "0x%08X; the fill cannot be checked this way\n", e->va);
-@@ -805,7 +866,7 @@ static IDirect3DTexture8 *framebuffer_texture(IDirect3DDevice8 *dev, uint32_t va
+@@ -805,7 +873,7 @@ static IDirect3DTexture8 *framebuffer_texture(IDirect3DDevice8 *dev, uint32_t va
              return NULL;
          }
          e->va = va;
@@ -3770,7 +3925,7 @@ index fb4e43a..0dbd4af 100644
          e->framebuffer = source;
          fprintf(stderr, "[HLE-D3D8] the title binds its own %s as a texture "
                  "0x%08X (%ux%u, format 0x%02X, data 0x%08X); filling it from the "
-@@ -844,6 +905,7 @@ static IDirect3DTexture8 *framebuffer_texture(IDirect3DDevice8 *dev, uint32_t va
+@@ -844,6 +912,7 @@ static IDirect3DTexture8 *framebuffer_texture(IDirect3DDevice8 *dev, uint32_t va
      return e->host;
  }
  
@@ -3778,7 +3933,7 @@ index fb4e43a..0dbd4af 100644
  static IDirect3DTexture8 *rendered_surface_for(uint32_t data, uint32_t format, uint32_t size,
                                                 unsigned long now);
  static int rendered_surface_recent(uint32_t data, uint32_t format, uint32_t size,
-@@ -880,6 +942,39 @@ static int tex_trace_data(uint32_t data, unsigned long now)
+@@ -880,6 +949,39 @@ static int tex_trace_data(uint32_t data, unsigned long now)
      return 1;
  }
  
@@ -3818,7 +3973,7 @@ index fb4e43a..0dbd4af 100644
  static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
  {
      unsigned long now = hle_d3d8_shadow_swaps();
-@@ -952,6 +1047,11 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
+@@ -952,6 +1054,11 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
      }
  
      e = tex_lookup(va, data, format, size);
@@ -3830,7 +3985,7 @@ index fb4e43a..0dbd4af 100644
      /* RECOMP_HLE_D3D8_TEX_PROBE=<w>x<h>: every lookup of a texture that size,
       * with where its texels are and whether any are non-zero. */
      {
-@@ -1063,16 +1163,35 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
+@@ -1063,16 +1170,35 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
  
  static uint32_t palette_sum(uint32_t phys)
  {
@@ -3866,7 +4021,7 @@ index fb4e43a..0dbd4af 100644
      return h ? h : 1u;
  }
  
-@@ -1096,6 +1215,7 @@ static void bake(IDirect3DDevice8 *dev, uint32_t stage, texture_entry *e,
+@@ -1096,6 +1222,7 @@ static void bake(IDirect3DDevice8 *dev, uint32_t stage, texture_entry *e,
                   const texture_layout *t, uint32_t sum)
  {
      host_stage_palette(dev, stage, sum);
@@ -3874,7 +4029,18 @@ index fb4e43a..0dbd4af 100644
      d3d8_base_set_palette((IDirect3DBaseTexture8 *)e->host, stage);
      upload(e->host, t);
      e->pal_sum = sum;
-@@ -1605,7 +1725,7 @@ IDirect3DTexture8 *hle_d3d8_render_texture(IDirect3DDevice8 *dev, uint32_t va)
+@@ -1524,8 +1651,8 @@ static void upload_static_cube(IDirect3DCubeTexture8 *host, uint32_t phys, uint3
+ static IDirect3DCubeTexture8 *static_cube(IDirect3DDevice8 *dev, uint32_t va)
+ {
+     static int full_every = -1;
+-    uint32_t common = HLE_MEM32(va + 0), data = HLE_MEM32(va + 4);
+-    uint32_t format = HLE_MEM32(va + 12), size = HLE_MEM32(va + 16);
++    uint32_t common = obj_field(va, 0), data = obj_field(va, 4);
++    uint32_t format = obj_field(va, 12), size = obj_field(va, 16);
+     uint32_t fmt = (format >> 8) & 0xFF, levels = (format >> 16) & 0xF;
+     uint32_t edge = 1u << ((format >> 20) & 0xF);
+     uint32_t phys = data & 0x0FFFFFFFu, chain, stride, total;
+@@ -1605,7 +1732,7 @@ IDirect3DTexture8 *hle_d3d8_render_texture(IDirect3DDevice8 *dev, uint32_t va)
  
      e = tex_lookup(va, data, format, size);
      if (e && e->rendered) {
@@ -3883,7 +4049,7 @@ index fb4e43a..0dbd4af 100644
          return e->host;
      }
      if (!read_layout(va, &t))
-@@ -1638,8 +1758,8 @@ IDirect3DTexture8 *hle_d3d8_render_texture(IDirect3DDevice8 *dev, uint32_t va)
+@@ -1638,8 +1765,8 @@ IDirect3DTexture8 *hle_d3d8_render_texture(IDirect3DDevice8 *dev, uint32_t va)
      e->data = data;
      e->format = format;
      e->size = size;
@@ -3894,7 +4060,7 @@ index fb4e43a..0dbd4af 100644
      fprintf(stderr, "[HLE-D3D8] shadow render target texture 0x%08X: format 0x%02X "
              "%ux%u, %u level(s)\n", va, t.fmt, t.width, t.height, t.levels);
      return e->host;
-@@ -1697,7 +1817,7 @@ IDirect3DTexture8 *hle_d3d8_render_surface(IDirect3DDevice8 *dev, uint32_t surfa
+@@ -1697,7 +1824,7 @@ IDirect3DTexture8 *hle_d3d8_render_surface(IDirect3DDevice8 *dev, uint32_t surfa
      e->data = data;
      e->format = format;
      e->size = size;
@@ -3903,7 +4069,7 @@ index fb4e43a..0dbd4af 100644
      e->checked_swap = e->used_swap = e->drawn_swap = now;
      fprintf(stderr, "[HLE-D3D8] shadow render target surface 0x%08X: format 0x%02X %ux%u "
              "at 0x%08X, sampled by any texture over that memory\n",
-@@ -1709,10 +1829,10 @@ IDirect3DTexture8 *hle_d3d8_render_surface(IDirect3DDevice8 *dev, uint32_t surfa
+@@ -1709,10 +1836,10 @@ IDirect3DTexture8 *hle_d3d8_render_surface(IDirect3DDevice8 *dev, uint32_t surfa
  static void rendered_surface_drawn(uint32_t data, uint32_t format, uint32_t size,
                                     unsigned long now)
  {
@@ -3917,7 +4083,7 @@ index fb4e43a..0dbd4af 100644
          if (c->host && c->rendered && c->va == 0 && c->data == data &&
              same_pixels(c->format, c->size, format, size))
              c->drawn_swap = now;
-@@ -1724,10 +1844,10 @@ static void rendered_surface_drawn(uint32_t data, uint32_t format, uint32_t size
+@@ -1724,10 +1851,10 @@ static void rendered_surface_drawn(uint32_t data, uint32_t format, uint32_t size
  static int rendered_surface_recent(uint32_t data, uint32_t format, uint32_t size,
                                     unsigned long now)
  {
@@ -3931,7 +4097,7 @@ index fb4e43a..0dbd4af 100644
          if (c->host && c->rendered && c->va == 0 && c->data == data &&
              same_pixels(c->format, c->size, format, size))
              return now - c->drawn_swap <= 2u;
-@@ -1740,10 +1860,10 @@ static int rendered_surface_recent(uint32_t data, uint32_t format, uint32_t size
+@@ -1740,10 +1867,10 @@ static int rendered_surface_recent(uint32_t data, uint32_t format, uint32_t size
  static IDirect3DTexture8 *rendered_surface_for(uint32_t data, uint32_t format, uint32_t size,
                                                 unsigned long now)
  {
@@ -3945,7 +4111,7 @@ index fb4e43a..0dbd4af 100644
          if (c->host && c->rendered && c->va == 0 && c->data == data &&
              same_pixels(c->format, c->size, format, size)) {
              c->used_swap = now;
-@@ -2039,12 +2159,27 @@ void hle_d3d8_texture_by_state(uint32_t stage, uint32_t data, uint32_t format)
+@@ -2039,12 +2166,27 @@ void hle_d3d8_texture_by_state(uint32_t stage, uint32_t data, uint32_t format)
  
          if (!hle_d3d8_shadow_device() || stage >= 4u)
              return;
@@ -3974,7 +4140,36 @@ index fb4e43a..0dbd4af 100644
                  break;
              }
          }
-@@ -2141,25 +2276,13 @@ static void shadow_set_texture(uint32_t stage, uint32_t texture)
+@@ -2087,6 +2229,19 @@ void hle_d3d8_texture_by_state(uint32_t stage, uint32_t data, uint32_t format)
+         if (!va && !d3d8_format_is_linear((D3DFORMAT)((format >> 8) & 0xFFu)) &&
+             ((format >> 4) & 0xFu) == 2u && !(format & FORMAT_CUBEMAP))
+             va = synth_key(data, format);
++        /* A cube the same way: the one rendered into over that memory, or else
++         * the six faces read from it. Brute Force lights surfaces with one it
++         * only ever names here; the stage kept the 2D texture before it, the
++         * shader's cube slot read nothing and the surface came out black. */
++        if (!va && (format & FORMAT_CUBEMAP) && data && ((format >> 4) & 0xFu) == 2u &&
++            !d3d8_format_is_linear((D3DFORMAT)((format >> 8) & 0xFFu))) {
++            for (i = 0; !va && i < g_cube_count; i++)
++                if (g_cubes[i].host && g_cubes[i].data == data && g_cubes[i].format == format &&
++                    HLE_MEM32(g_cubes[i].va + 4) == data && HLE_MEM32(g_cubes[i].va + 12) == format)
++                    va = g_cubes[i].va;
++            if (!va)
++                va = synth_key(data, format);
++        }
+         if (!va) {
+             if (g_switch_misses++ < 3)
+                 fprintf(stderr, "[HLE-D3D8] SwitchTexture stage %u: data 0x%08X format "
+@@ -2124,7 +2279,7 @@ static void shadow_set_texture(uint32_t stage, uint32_t texture)
+ 
+             if (static_cubes < 0)
+                 static_cubes = xbox_EnvSwitch("RECOMP_HLE_D3D8_STATIC_CUBES", 1);
+-            if (!cube && static_cubes && !is_synth(texture))
++            if (!cube && static_cubes)
+                 cube = static_cube(dev, texture);
+ 
+             if (cube) {
+@@ -2141,25 +2296,13 @@ static void shadow_set_texture(uint32_t stage, uint32_t texture)
          hle_d3d8_note_stage_texels(stage, texture ? obj_field(texture, 4) & 0x0FFFFFFFu : 0u);
          g_bound[stage] = host;
          g_bound_entry[stage] = NULL;
@@ -4004,7 +4199,7 @@ index fb4e43a..0dbd4af 100644
          /* The host pixel shader samples every stage whatever its operation
           * (d3d8_shaders.c), and an unbound D3D11 slot reads as zero, so a
 diff --git a/a/xboxrecomp/src/hle/hle_d3d8_vertex.c b/b/xboxrecomp/src/hle/hle_d3d8_vertex.c
-index 793ee1f..35e7b03 100644
+index 793ee1f..5c92052 100644
 --- a/a/xboxrecomp/src/hle/hle_d3d8_vertex.c
 +++ b/b/xboxrecomp/src/hle/hle_d3d8_vertex.c
 @@ -38,6 +38,8 @@
@@ -4606,6 +4801,22 @@ index 793ee1f..35e7b03 100644
  }
  
  HLE_EXPORT(D3D_KickOffAndWaitForIdle)
+@@ -1375,6 +1767,7 @@ HLE_EXPORT(D3DDevice_DrawVertices)
+     first_call(&seen, "D3DDevice_DrawVertices", xpt);
+     if (original_missing(hle_original_D3DDevice_DrawVertices, "D3DDevice_DrawVertices"))
+         HLE_RETURN(0u);
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_DrawVertices);
+     if (walk_draws_it())
+         return;
+@@ -1413,6 +1806,7 @@ HLE_EXPORT(D3DDevice_DrawIndexedVertices)
+     if (original_missing(hle_original_D3DDevice_DrawIndexedVertices,
+                          "D3DDevice_DrawIndexedVertices"))
+         HLE_RETURN(0u);
++    hle_d3d8_push_constants_sync();   /* what is queued (a recorded buffer too) comes first */
+     HLE_CALL_ORIGINAL(D3DDevice_DrawIndexedVertices);
+     if (walk_draws_it())
+         return;
 diff --git a/a/xboxrecomp/src/kernel/CMakeLists.txt b/b/xboxrecomp/src/kernel/CMakeLists.txt
 index fe913b7..18cfd0e 100644
 --- a/a/xboxrecomp/src/kernel/CMakeLists.txt

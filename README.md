@@ -22,17 +22,26 @@ There are **no game files, no converted game code and no ready-made app** here. 
 
 ## State: beta
 
-Played on an Xbox One S up to the second mission:
+Played on an Xbox One S up to the end of the third mission:
 
-- steady 30 fps (the game's own rate), widescreen, controller and vibration work
-- saving works in a scripted test. Keep a few hundred MB free on the console: with full storage, saves fail without a message
+- mostly 30 fps (the game's own rate), with drops to around 20 in heavy fights, widescreen, sound, controller and vibration work
+- saving works. Keep a few hundred MB free on the console: with full storage, saves fail without a message
+
+Fixed since the first version:
+
+- **a build made from this repository showed no picture**: the conversion script did not use the list of function names. If you built the first version, start again in a new folder
+- there was no sound on the Xbox One S
+- the view no longer widens after picking up a sniper rifle
+- characters lost their legs, or had holes in them, at a distance
+- some surfaces were black
+- torch flames hung in the air beside their torches (changed after the last test on the console, not seen there yet)
 
 Known problems:
 
-- **no sound** heard on the Xbox One S
-- the view widens strangely after picking up a sniper rifle
-- the sniper rifle has no textures
-- a wireframe sometimes flashes up for a moment
+- shadows sometimes pop in as big squares
+- a faint upright line can show at the side of the picture
+- one weapon's laser may show as a plain red line
+- the sniper rifle's missing textures and a short wireframe flash were reported with the first version and have not been checked again
 
 Not tested yet: later missions, co-op and System Link. Our own tests used a profile-guided build; this one is a normal build and may be a little slower.
 

@@ -13,10 +13,10 @@ int recomp_config_bool(const char *env, const char *key, int fallback);
 void sub_0006AD00_original(void);
 void sub_0006AD90_original(void);
 /* Which call it is tells whether the value is new. The width comes from the game's own
- * angle in two places; everywhere else it is worked back from a lens already wide, and
+ * angle in four places; everywhere else it is worked back from a lens already wide, and
  * widening that again grew it by a third every frame. The height follows from the width
  * and the shape, except where it is set by itself or worked back from its own angle. */
-static int width_is_new(uint32_t from) { return from == 0x0006B7A5u || from == 0x0006E48Bu; }
+static int width_is_new(uint32_t from) { return from == 0x0006B7A5u || from == 0x0006E48Bu || from == 0x000726E4u || from == 0x0006ACB9u; }
 static int height_is_own(uint32_t from)
 {
     return from == 0x0006B7ACu || from == 0x0006ACE4u || from == 0x0007270Fu || from == 0x00172D26u;
@@ -42,9 +42,18 @@ static void trace(const char *what)
 }
 void sub_0006AD00(void)
 {
+    uint32_t lens = g_eax, from = MEM32(g_esp);
     trace("width");
-    if (wide() && width_is_new(MEM32(g_esp)))
-        MEMF(g_eax + 0x24) = MEMF(g_eax + 0x24) * (4.0f / 3.0f);
+    if (wide() && width_is_new(from)) {
+        /* The original stores the angle that belongs to the width at +0x14, and sub_0006CB30
+         * reads it back and sets it again: with the wide angle there, every such round made
+         * the view a third wider (after picking up the sniper rifle). It gets its own back. */
+        float own = atanf(MEMF(lens + 0x24)) * 57.2957795f;   /* half the angle, in degrees, as the original keeps it */
+        MEMF(lens + 0x24) = MEMF(lens + 0x24) * (4.0f / 3.0f);
+        sub_0006AD00_original();
+        MEMF(lens + 0x14) = own;
+        return;
+    }
     sub_0006AD00_original();
 }
 void sub_0006AD90(void)

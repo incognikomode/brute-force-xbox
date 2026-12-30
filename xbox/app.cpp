@@ -350,6 +350,7 @@ static DWORD WINAPI game(void*) {
 	winrt::init_apartment();
 	const fs::path local(std::wstring_view(winrt::Windows::Storage::ApplicationData::Current().LocalFolder().Path()));
 	g_local = local.wstring();
+	{ std::error_code le; if (!(fs::exists(local / "env.txt", le) && fs::file_size(local / "env.txt", le) > 8)) fs::rename(local / "errors.txt", local / "errors-before.txt", le); }   // the last play session's log is kept for one more start
 	(void)_wfreopen((local / "log.txt").c_str(), L"w", stdout); (void)_wfreopen((local / "errors.txt").c_str(), L"w", stderr);
 	SetStdHandle(STD_OUTPUT_HANDLE, (HANDLE)_get_osfhandle(_fileno(stdout))); SetStdHandle(STD_ERROR_HANDLE, (HANDLE)_get_osfhandle(_fileno(stderr)));   // or the game opens a log beside the program
 	AddVectoredExceptionHandler(0, onCrash);
